@@ -184,11 +184,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
        </div>
      </div>
    ⚠️ 铁律一：不要给 .gl-track 用 gap，间距写在下层项目的 margin-right 上。
-      否则 -50% 不等于「一个完整周期」，每次循环末尾会抖一下。
+      保证复制后两半宽度一致，滚动复位时不会抖动。
    ⚠️ 铁律二：不要接管横向手势。外层是 scroll-snap 横滑翻页，抢手势会互相打架——
       所以这里只做「自动滚动 + 点击放大」，不响应拖动。
-   ⚠️ 铁律三：动画只用 transform，并配 will-change / translate3d 交给 GPU 合成，
-      用 left 或 margin 做位移在手机上必掉帧。
+   ⚠️ 铁律三：使用容器原生滚动，避免超长 GPU 图层在手机播放视频时被丢弃。
 */
 /* ★ 等高不等宽（方案④）：所有卡片高度统一 = --glh，宽度 = 行高 × 该图比例 --ar。
    卡片比例 == 图片比例，所以图片 100% 填满卡片、没有白框（object-fit:cover 也不会裁到内容）。
@@ -199,9 +198,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .gallery{position:relative;margin:2px 0 14px;--glh:180px;overflow:hidden}
 /* ⚠️ 不要给 .gallery 加 mask-image 淡出：部分 webview（钉钉/微信）按 luminance 解析，
    黑色 = 全透明 → 整个画廊直接消失，只剩一块 180px 的空白。2026-11-15 已踩过。*/
-.gl-track{display:flex;width:max-content;animation:glMove 38s linear infinite;will-change:transform}
-.gl-track.paused{animation-play-state:paused}
-@keyframes glMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.gl-track{display:flex;width:max-content;--gallery-duration:38s}
 .gl-i{flex:0 0 auto;height:var(--glh,180px);width:calc(var(--glh,180px) * var(--ar,.8));
   min-width:90px;margin-right:10px;padding:0;display:block;border:0;
   border-radius:10px;overflow:hidden;background:#F2EBDC;cursor:zoom-in;
@@ -212,7 +209,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .gl-i img{width:100%;height:100%;object-fit:contain;display:block}
 .gl-i:active{transform:scale(.96)}
 @media(hover:hover) and (pointer:fine){.gl-i:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(122,22,34,.16)}}
-@media(prefers-reduced-motion:reduce){.gl-track{animation:none}}
 /* 桌面/平板：行高放大一档（宽度由 --ar 自动跟着变，不用改第二处）*/
 @media(min-width:620px){.gallery{--glh:210px}}
 
@@ -589,7 +585,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 /* 10 大福利：自动轮播条（复用全站画廊组件，只覆盖行高与速度） */
 .qgal{--glh:152px;margin:0 0 8px}
 .qgal .gl-i{background:#FFF4E4;box-shadow:0 4px 14px rgba(122,22,34,.10)}
-.qgal .gl-track{animation-duration:30s}
+.qgal .gl-track{--gallery-duration:30s}
 .qhint{font-size:12px;color:var(--ink-3);line-height:1.7;text-align:center;margin:0 0 16px}
 .qhint b{color:#C1372F}
 /* 官方物料：默认收起，点开才展开（页面更短） */
@@ -1042,7 +1038,7 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 
         <div class="hcap"><span>信奥赛道实绩</span></div>
         <div class="hgrid">
-          <div><div class="n">58<small style="font-size:12px">枚</small></div><div class="t">行业第一</div></div>
+          <div><div class="n">60<small style="font-size:12px">枚</small></div><div class="t">行业第一</div></div>
           <div><div class="n">277<small style="font-size:12px">分</small></div><div class="t">CSP-J 一等奖平均分（线 90）</div></div>
           <div><div class="n">16<small style="font-size:12px">名</small></div><div class="t">保送清北 / 新国立</div></div>
         </div>
@@ -1050,7 +1046,7 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
         <div style="height:6px"></div>
         <!-- 循环滚动画廊（45 张品牌物料）-->
         <div class="gallery" data-gallery>
-          <div class="gl-track" style="animation-duration:132s">
+          <div class="gl-track" style="--gallery-duration:132s">
           <button class="gl-i" type="button" data-cap="累计用户数 4300 万 · 中国少儿编程教育品牌第一" style="--ar:0.5922">
             <img src="assets/07-01.webp" alt="编程猫累计用户数 4300 万" loading="lazy" width="700" height="1182">
           </button>
@@ -1413,8 +1409,8 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 })();
 
 /* ==================== 循环滚动画廊：无缝 + 点击放大（可复用）====================
-   · 无缝：把 .gl-track 的内容克隆一份，配合 translateX(-50%) 形成无断点循环
-   · 暂停：放大时给 track 加 .paused（animation-play-state:paused）→ 原地停，不跳帧；
+   · 无缝：把 .gl-track 的内容克隆一份，容器滚动到一半时无缝复位
+   · 暂停：放大时给 track 加 .paused（原生滚动暂停）→ 原地停，不跳帧；
             关闭去掉即从原处续上，不会有「回到起点的闪跳」
    · 隔离：不拦截横向手势，左上角返回、外层翻页全部不受影响
    · 复用：任何页面加 <div class="gallery" data-gallery> 结构即可，无需改这里
@@ -1437,6 +1433,20 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
       c.setAttribute('aria-hidden','true'); c.tabIndex=-1;
       tr.appendChild(c);
     });
+    // Native scrolling avoids an oversized composited layer disappearing beside iOS video.
+    var duration=parseFloat(getComputedStyle(tr).getPropertyValue('--gallery-duration'))*1000||38000;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var inView=false,last=0,offset=0;
+    new IntersectionObserver(function(entries){inView=entries[0].isIntersecting;}).observe(g);
+    function scrollGallery(now){
+      var elapsed=last?Math.min(now-last,64):0;last=now;
+      if(inView&&!document.hidden&&!reduce.matches&&!tr.classList.contains('paused')){
+        var distance=tr.scrollWidth/2;
+        if(distance>0){offset=(offset+distance*elapsed/duration)%distance;g.scrollLeft=offset;}
+      }
+      requestAnimationFrame(scrollGallery);
+    }
+    requestAnimationFrame(scrollGallery);
     REG.push({g:g,items:items});
   });
 
