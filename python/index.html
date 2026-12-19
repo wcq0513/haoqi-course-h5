@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   编程猫 · Python科特班英才计划 | 连续纵向课程介绍
-  阅读顺序：认识计划 → 学科价值 → 时间安排 → 课程详情 → 作品案例 → 学习变化 → 师资力量 → 赛考服务 → 半年3证 → 品牌实力 → 购课权益。
+  阅读顺序：认识计划 → 学科价值 → 思维价值 → 时间安排 → 课程详情 → 作品案例 → 学习变化 → 师资力量 → 赛考服务 → 半年3证 → 品牌实力 → 购课权益。
   默认展示10个章节；?price=1 仅追加第11章购课权益与报价。
   主LOGO、课程图和素材放在 assets/，发布时需与 index.html 一起上传。
   关键图片按原比例展开；.story-media[data-pics] 内的 .pcard 复用图片放大层。
@@ -870,6 +870,51 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 @media(prefers-reduced-motion:reduce){.qlive .qclock:active,.qlive .qclock.is-pressed{transform:none}}
 .course-system-video{display:block;width:100%;height:auto;margin-top:28px;aspect-ratio:16/9;background:#241a16;border-radius:12px}
 </style>
+<style>
+.score-sheet{border:1px solid var(--line-2);border-radius:16px;background:linear-gradient(160deg,#fff6e5,#fff 60%);padding:clamp(14px,4vw,26px);margin:20px 0;color:var(--ink)}
+.case-label,.source-note,.score-sheet small{display:block;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.case-label{color:var(--blue-deep);font-weight:700;letter-spacing:.03em}
+.story-title{font-size:clamp(18px,3vw,21px);line-height:1.55;margin:10px 0}
+.story-title{margin-top:34px;color:var(--blue-deep)}
+.case-proof{margin:18px 0 28px}
+.case-proof + .case-proof{border-top:1px solid var(--line);padding-top:22px}
+.case-proof figcaption{margin:0 0 12px;font-size:16px;line-height:1.8}
+.case-proof figcaption>strong:first-child{color:var(--blue-deep)}
+.case-proof .pcard{margin-inline:auto}
+.case-copy,.reason-list{font-size:15px;line-height:1.8;color:var(--ink-2)}
+.reason-list{margin:15px 0 22px}
+.reason-list div{display:grid;grid-template-columns:4.2em 1fr;gap:12px;border-top:1px solid var(--line);padding:13px 0}
+.reason-list dt{font-weight:700;color:var(--ink)}
+.reason-list dd{margin:0}
+.score-main{display:flex;gap:clamp(10px,4vw,32px);align-items:center;font-size:13px;color:var(--ink-2);margin:18px 0}
+.score-main b{display:block;font-size:clamp(34px,9vw,48px);line-height:1.2;font-variant-numeric:tabular-nums}
+.score-main span{font-size:24px}
+.score-main div:last-of-type,.score-main strong,.score-sheet td:last-child{color:var(--blue-deep);font-weight:750}
+.score-main strong{margin-left:auto;background:#fce9db;padding:5px 9px;border-radius:6px;font-size:16px}
+.score-sheet table{width:100%;border-collapse:collapse;font-size:clamp(13px,3.6vw,16px);font-variant-numeric:tabular-nums;margin:14px 0}
+.score-sheet th,.score-sheet td{text-align:right;padding:10px 0;border-bottom:1px solid var(--line)}
+.score-sheet th:first-child{text-align:left}
+.score-sheet thead{color:var(--ink-2)}
+.story-media.report-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 10px}
+.report-pair figure{margin:0}
+.report-pair figcaption b{font-size:13px;text-align:center}
+.report-pair .pcard{border:1px solid var(--line)}
+.transfer{border-top:1px solid var(--line-2);padding:24px 0 28px}
+.transfer:last-of-type{padding-bottom:0}
+#thinking h2 em{font-size:min(7.45vw,1em)}
+.transfer p:nth-last-child(2) b{color:var(--blue-deep)}
+.transfer p.everyday b{color:#84500f}
+.thinking-summary{margin-top:30px;padding:22px 20px;border-radius:16px;background:linear-gradient(135deg,#fff2df,#f0f8f7);border:1px solid var(--line-2)}
+.thinking-summary h3{margin:0 0 10px;color:var(--blue-deep);font-size:21px}
+.thinking-summary p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.9}
+.transfer .transfer-skill{color:var(--blue);font-size:15px;font-weight:750;letter-spacing:.04em;margin:0}
+.transfer h3{font-size:clamp(19px,3.5vw,23px);line-height:1.45;margin:5px 0 14px;color:var(--ink)}
+.transfer .story-media{margin:0 0 15px}
+.transfer p{color:var(--ink-2);font-size:16px;line-height:1.8;margin:10px 0 0}
+.transfer b{color:#126b69;margin-right:.65em}
+
+.transfer .pcard{border-radius:12px}
+</style>
 </head>
 <body>
 
@@ -908,22 +953,23 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
   <nav class="nav">
     <div class="nav-top">
       <div class="nav-brand" title="Python科特班英才计划"><img class="brand-logo" src="assets/pku-dianmao-lab.png" alt="北京大学 × 点猫科技 · 人工智能教育联合实验室" width="3201" height="650"></div>
-      <div class="nav-page"><b id="pgNow">01</b> / <b id="pgAll">11</b></div>
+      <div class="nav-page"><b id="pgNow">01</b> / <b id="pgAll">12</b></div>
     </div>
     <div class="nav-row">
       <div class="nav-cur" id="navCur">项目介绍</div>
       <div class="nav-segs" id="navTabs" aria-label="课程介绍章节">
 <button class="nav-seg" data-i="0" aria-label="认识计划">认识计划</button>
 <button class="nav-seg" data-i="1" aria-label="学科价值">学科价值</button>
-<button class="nav-seg" data-i="2" aria-label="时间安排">时间安排</button>
-<button class="nav-seg" data-i="3" aria-label="课程详情">课程详情</button>
-<button class="nav-seg" data-i="4" aria-label="作品案例">作品案例</button>
-<button class="nav-seg" data-i="5" aria-label="学习变化">学习变化</button>
-<button class="nav-seg" data-i="6" aria-label="师资力量">师资力量</button>
-<button class="nav-seg" data-i="7" aria-label="赛考服务">赛考服务</button>
-<button class="nav-seg" data-i="8" aria-label="半年3证">半年3证</button>
-<button class="nav-seg" data-i="9" aria-label="品牌实力">品牌实力</button>
-<button class="nav-seg" data-i="10" aria-label="购课权益">购课权益</button>
+<button class="nav-seg" data-i="2" aria-label="思维价值">思维价值</button>
+<button class="nav-seg" data-i="3" aria-label="时间安排">时间安排</button>
+<button class="nav-seg" data-i="4" aria-label="课程详情">课程详情</button>
+<button class="nav-seg" data-i="5" aria-label="作品案例">作品案例</button>
+<button class="nav-seg" data-i="6" aria-label="学习变化">学习变化</button>
+<button class="nav-seg" data-i="7" aria-label="师资力量">师资力量</button>
+<button class="nav-seg" data-i="8" aria-label="赛考服务">赛考服务</button>
+<button class="nav-seg" data-i="9" aria-label="半年3证">半年3证</button>
+<button class="nav-seg" data-i="10" aria-label="品牌实力">品牌实力</button>
+<button class="nav-seg" data-i="11" aria-label="购课权益">购课权益</button>
       </div>
     </div>
     <div class="nav-prog"><i id="navProg"></i></div>
@@ -948,16 +994,164 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 <div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="科特班和常规班的区别"><img src="assets/plan-class-comparison.webp" alt="科特班和常规班的区别" width="1080" height="748" loading="lazy" decoding="async"></button></figure></div>
 </div></section>
 
-<section class="slide" id="chapter-2"><div class="sbody"><h2>编程与学科，<em>1+1&gt;2</em></h2><p class="slead">编程把学科知识变成能运行的作品，也把<b>读懂问题、理清步骤、验证答案、检查错误</b>变成反复练习的过程。让学科学习不再枯燥，从而<strong class="value-key">提高对语数英的学习兴趣</strong>。</p><div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="数学知识，不只在书上见过，还要亲手用过"><img src="assets/math-projects.webp" alt="数学知识，不只在书上见过，还要亲手用过" loading="lazy" decoding="async" width="750" height="1710"></button><figcaption><b>数学知识，不只在书上见过，还要亲手用过</b>在绘图项目里，位置、大小和转向都要用数字表达。孩子可以修改参数、观察结果，再解释为什么会这样。<strong class="value-detail">当孩子学会解释数学，就真正学会了数学！</strong></figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="科学：用模型理解地球与天文"><img src="assets/subject-earth-science.webp" alt="科学：用模型理解地球与天文" width="670" height="455" loading="lazy" decoding="async"></button><figcaption><b>科学：用模型理解地球与天文</b>在3D地球模型等项目里，把科学知识变成可观察的画面；通过月食模拟，理解天体位置变化与现象的关系。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="英语：在有用途的场景中反复接触英语词汇"><img src="assets/subject-english-vocabulary.webp" alt="英语：在有用途的场景中反复接触英语词汇" width="665" height="210" loading="lazy" decoding="async"></button><figcaption><b>英语：在有用途的场景中反复接触英语词汇</b>读懂指令、修改程序、观察输出，孩子会反复接触英文关键词，<strong class="value-detail">在实际使用中理解和记忆</strong>。<br><br>科特班包含了小中学全部的英语词汇，当英语在实操中被反复使用，记忆才能真正使孩子掌握。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="语文：读清条件，把过程说清楚"><img src="assets/subject-reading-logic.webp" alt="语文：读清条件，把过程说清楚" width="667" height="257" loading="lazy" decoding="async"></button><figcaption><b>语文：读清条件，把过程说清楚</b>理解任务要求，分清条件与顺序，再向老师和家长讲解作品的设计和步骤，练习有条理地理解与表达。语文靠的是<strong class="value-detail">理解能力和表达</strong>，提高理解能力，自然就会了语文。</figcaption></figure></div><div class="plain"><h3 class="pt">让抽象的知识，看得见、改得动</h3><div class="pb"><b>坐标</b>决定图形画在哪里，<b>角度</b>决定线条转向哪里，<b>规律</b>决定图形怎样继续。孩子要把知识用对，程序才能呈现自己的想法。一次次运行和修改，让“记住一个概念”多了“用它解决问题”的练习。</div></div><div class="plain"><h3 class="pt">把做题需要的方法，放进编程项目里练</h3><div class="pb"><b>读条件</b>｜先说清要完成什么，哪些信息会影响结果。<br><b>理思路</b>｜把大问题分成小步骤，想清先后关系。<br><b>做验证</b>｜运行程序，看结果是否符合预期。<br><b>会检查</b>｜结果不对，回看条件和步骤，找出原因再修改。</div></div><div class="plain"><h3 class="pt">面对校内学习，孩子能够看到的变化</h3><div class="pb"><strong class="value-detail">读题更仔细、解题更有条理、做完愿意检查</strong>，都是值得长期练习的学习方法。课程通过具体任务训练这些方法，帮助孩子把思考过程变清楚。<br><br>编程中的语文、数学、英语等知识，让孩子在有用途的具体场景中<strong class="value-key">反复使用、反复记忆、反复练习</strong>！</div></div><div class="growth-play"><button type="button" class="growth-btn" data-increment="学习成绩+5分">点击提高学习成绩<span aria-hidden="true"> ＋</span></button><div class="growth-floats" aria-hidden="true"></div></div></div></section>
+<section class="slide" id="chapter-2"><div class="sbody"><h2>编程与学科，<em>1+1&gt;2</em></h2><p class="slead">编程把学科知识变成能运行的作品，也把<b>读懂问题、理清步骤、验证答案、检查错误</b>变成反复练习的过程。让学科学习不再枯燥，从而<strong class="value-key">提高对语数英的学习兴趣</strong>。</p><div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="数学知识，不只在书上见过，还要亲手用过"><img src="assets/math-projects.webp" alt="数学知识，不只在书上见过，还要亲手用过" loading="lazy" decoding="async" width="750" height="1710"></button><figcaption><b>数学知识，不只在书上见过，还要亲手用过</b>在绘图项目里，位置、大小和转向都要用数字表达。孩子可以修改参数、观察结果，再解释为什么会这样。<strong class="value-detail">当孩子学会解释数学，就真正学会了数学！</strong></figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="科学：用模型理解地球与天文"><img src="assets/subject-earth-science.webp" alt="科学：用模型理解地球与天文" width="670" height="455" loading="lazy" decoding="async"></button><figcaption><b>科学：用模型理解地球与天文</b>在3D地球模型等项目里，把科学知识变成可观察的画面；通过月食模拟，理解天体位置变化与现象的关系。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="英语：在有用途的场景中反复接触英语词汇"><img src="assets/subject-english-vocabulary.webp" alt="英语：在有用途的场景中反复接触英语词汇" width="665" height="210" loading="lazy" decoding="async"></button><figcaption><b>英语：在有用途的场景中反复接触英语词汇</b>读懂指令、修改程序、观察输出，孩子会反复接触英文关键词，<strong class="value-detail">在实际使用中理解和记忆</strong>。<br><br>科特班包含了小中学全部的英语词汇，当英语在实操中被反复使用，记忆才能真正使孩子掌握。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="语文：读清条件，把过程说清楚"><img src="assets/subject-reading-logic.webp" alt="语文：读清条件，把过程说清楚" width="667" height="257" loading="lazy" decoding="async"></button><figcaption><b>语文：读清条件，把过程说清楚</b>理解任务要求，分清条件与顺序，再向老师和家长讲解作品的设计和步骤，练习有条理地理解与表达。语文靠的是<strong class="value-detail">理解能力和表达</strong>，提高理解能力，自然就会了语文。</figcaption></figure></div><div class="plain"><h3 class="pt">让抽象的知识，看得见、改得动</h3><div class="pb"><b>坐标</b>决定图形画在哪里，<b>角度</b>决定线条转向哪里，<b>规律</b>决定图形怎样继续。孩子要把知识用对，程序才能呈现自己的想法。一次次运行和修改，让“记住一个概念”多了“用它解决问题”的练习。</div></div><div class="growth-play"><button type="button" class="growth-btn" data-increment="学习成绩+5分">点击提高学习成绩<span aria-hidden="true"> ＋</span></button><div class="growth-floats" aria-hidden="true"></div></div></div></section>
 
+<section class="slide" id="thinking"><div class="sbody">
+<h2>编程课上练的思维，<br><em>在学科和生活里怎么用？</em></h2>
+
+<article class="transfer">
+<p class="transfer-skill">01　拆解能力</p>
+<h3>写作文前，先把经过理清</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="拆解能力 · 写作文前，先把经过理清"><img src="assets/transfer-1.webp" alt="拆解能力从编程迁移到语文的对照图，写作文前，先把经过理清" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>做《智取星璇》时，孩子把制作转盘分成画分区、算落点、显示结果，先确定每一段要完成什么。</p>
+<p><b>用在语文</b>写《一次接力赛》，先列出赛前准备、比赛经过和最后结果。再把“交接棒时差点掉棒”放进比赛经过里，重点就有了落脚处。</p>
+<p class="everyday"><b>用在生活</b>安排一次周末出游，孩子可以从集合时间往回推。9 点集合，路上要 30 分钟，出门前准备要 20 分钟，就知道最晚 8 点 10 分开始准备。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">02　举一反三</p>
+<h3>换一种分法，仍能用同一条规则</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="举一反三 · 换一种分法，仍能用同一条规则"><img src="assets/transfer-2.webp" alt="举一反三从编程迁移到数学的对照图，换一种分法，仍能用同一条规则" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>把《智取星璇》的转盘从 8 格改成 12 格，孩子可以把格数设成变量，让每格的角度随之改变。</p>
+<p><b>用在数学</b>一周始终是 360°。平均分成 8 份，每份 45°，分成 12 份，每份 30°。抓住“总量除以份数”，换成扇形统计图也能用。</p>
+<p class="everyday"><b>用在生活</b>做果汁时，2 杯需要 4 个橙子。把“每杯用 2 个”这条规律保留下来，换成 5 杯，就能算出要准备 10 个橙子。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">03　检查纠错</p>
+<h3>用已知结果，反过来验算</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="检查纠错 · 用已知结果，反过来验算"><img src="assets/transfer-3.webp" alt="检查纠错从编程迁移到数学的对照图，用已知结果，反过来验算" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>指针从 1 号出发，在 8 格转盘上走一圈应回到 1 号。如果程序显示 0 号，孩子就知道要检查余数和格子编号的对应关系。</p>
+<p><b>用在数学</b>19 除以 8 得 2 余 3。用 8 乘 2 再加 3，能还原成 19，同时余数 3 小于 8。两个条件都对，验算才完整。</p>
+<p class="everyday"><b>用在生活</b>和同学平摊 50 元的材料费，4 人每人先付 12 元。把四个人的钱加起来只有 48 元，就能发现还差 2 元，每人再补 5 角。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">04　专注坚持</p>
+<h3>一次只改一处，追到问题根源</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="专注坚持 · 一次只改一处，追到问题根源"><img src="assets/transfer-4.webp" alt="专注坚持从编程迁移到科学的对照图，一次只改一处，追到问题根源" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>画《黄金数列》的螺旋图时，先找出第一段偏离预期的线。保持转向不变，只修改这一段的长度，观察结果再继续调整。</p>
+<p><b>用在科学</b>比较水量对冰糖溶解时间的影响时，用相同的杯子、同温度的水和等量同样大小的冰糖，只改变水量。每次按相同方式搅拌并记录时间，结果才便于比较。</p>
+<p class="everyday"><b>用在生活</b>练习投篮时，孩子先固定站位，只调整出手力度，连续投几次，记下球是偏短还是过远，再决定下一轮怎么调。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">05　空间想象</p>
+<h3>把平面图里的位置关系想清楚</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="空间想象 · 把平面图里的位置关系想清楚"><img src="assets/transfer-5.webp" alt="空间想象从编程迁移到科学的对照图，把平面图里的位置关系想清楚" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>在《月食的秘密》里，孩子调整太阳、地球和月球的位置，观察月球什么时候进入地球背向太阳一侧的阴影。</p>
+<p><b>用在科学</b>画正方体的影子时，先找到光源，沿着光照方向判断哪一侧的光会被挡住。光从左上方照来，影子就落在右下方。</p>
+<p class="everyday"><b>用在生活</b>挪动书桌前，先量好桌面和墙边的空位，在纸上画出椅子拉开、房门转动的范围。孩子就能判断桌子放下后，门还能不能打开。</p>
+</article>
+<div class="thinking-summary">
+<h3>思维能力，最后会变成智慧</h3>
+<p>孩子不只是会做项目，而是更愿意先读懂问题、分析问题、流程化解决问题，遇到错误能回头检查，换个条件也能尝试新的方法。迁移到语数英和生活中，就是审题更清楚、表达更有条理、解题有思路，遇到难题不会等答案而是自己主动尝试，这就是智慧。</p>
+</div>
+<div class="growth-play thinking-growth"><button type="button" class="growth-btn" data-increment="思维能力+1">点击提高思维能力<span aria-hidden="true"> ＋</span></button><div class="growth-floats" aria-hidden="true"></div></div></div></section>
 <section class="slide" id="chapter-3"><div class="sbody"><h2>学习时间，<em>怎么安排更从容</em></h2><p class="slead">正式课是<strong class="value-detail">一周一次课，一次两课时</strong><br>两个课时可以分开上<br><br>上课时间比较自由，可以<strong class="value-detail">根据孩子的情况灵活安排</strong>。可以选择开课时间，独享“小班制”教学，比如孩子周六下午比较方便，就可以把上课时间安排在周六下午。</p><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="官方学习时间表"><img src="assets/python-schedule-official.webp" alt="官方学习时间表" width="2000" height="1082" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="Python科特班课程学习时间表"><img src="assets/python-course-time-table.webp" alt="Python科特班课程学习时间表" width="1920" height="1514" loading="lazy" decoding="async"></button></figure></div></div></section>
 
 <section class="slide" id="chapter-4"><div class="sbody"><h2>科特班 · 英才计划<em>课程详情</em></h2><p class="slead">科特班 · 英才计划课程包含：<br>主修课时 + 赠送辅修课</p><div class="plain"><h3 class="pt">主修：60课时</h3><div class="pb"><strong class="value-detail">42个Python编程课时</strong> + <strong class="value-detail">8个硬件编程课时</strong> + <strong class="value-detail">10个名师赛考集训课时</strong></div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="Python科特班课程大纲"><img src="assets/python-syllabus.webp" alt="Python科特班课程大纲" width="1125" height="4836" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="4个硬件编程作品"><img src="assets/03-03.webp" alt="4个硬件编程作品" width="693" height="1920" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="Python科特班金牌名师赛考集训课"><img src="assets/03-05.webp" alt="Python科特班金牌名师赛考集训课" width="700" height="1787" loading="lazy" decoding="async"></button></figure></div><div class="plain"><h3 class="pt">赠送辅修课：62节课</h3><div class="pb">① 10节赛考实战辅导课<br>② 20节思维强化拓展课<br>③ 5节哈佛学霸家长养成指南<br>④ 25节课前真人直播<br>⑤ 2节英才计划小灶课直播</div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="哈佛学霸家长指导课"><img src="assets/03-07.webp" alt="哈佛学霸家长指导课" width="700" height="1244" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="赛考主题辅导课"><img src="assets/course-exam-topic-current.webp" alt="赛考主题辅导课" width="604" height="1090" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="Python思维拓展强化课"><img src="assets/03-08.webp" alt="Python思维拓展强化课" width="700" height="2362" loading="lazy" decoding="async"></button></figure></div><div class="plain"><h3 class="pt">配套硬件</h3><div class="pb">一套科特班·英才计划专属配套硬件寄送到家，<strong class="value-key">不需要单独购买</strong>！</div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="编程猫STEM开源硬件课程套装"><img src="assets/course-hardware-current.webp" alt="编程猫STEM开源硬件课程套装" width="600" height="554" loading="lazy" decoding="async"></button></figure></div></div></section>
 
 <section class="slide" id="chapter-5"><div class="sbody"><h2>看看孩子会做什么，<em>价值就更具体</em></h2><p class="slead">作品好看只是开始。更重要的是：孩子用了什么知识，怎样设计规则，<strong class="value-detail">能不能讲清思路，并独立检查和改进</strong>。以下为基础实例，孩子能<strong class="value-key">独立制作软件项目、硬件机器人</strong>。</p><div class="project-carousel"><div class="project-strip story-media" data-pics aria-label="课程作品案例轮播"><figure><button class="pcard" type="button" data-cap="月食的秘密"><img src="assets/project-lunar-eclipse.webp" alt="月食的秘密完整作品案例" width="670" height="1075" loading="lazy" decoding="async"></button><figcaption><b>月食的秘密</b>把圆、位置关系和天文知识用进模拟作品；孩子要解释月食怎样发生，并通过修改参数验证。</figcaption></figure><figure><button class="pcard" type="button" data-cap="智取星璇"><img src="assets/project-turntable.webp" alt="智取星璇完整作品案例" width="670" height="762" loading="lazy" decoding="async"></button><figcaption><b>智取星璇</b>把圆心角、可能性与分支结构用进转盘；不只画出图形，还要设计公平的区域与判断规则。</figcaption></figure><figure><button class="pcard" type="button" data-cap="黄金数列"><img src="assets/project-golden-spiral.webp" alt="黄金数列完整作品案例" width="670" height="1200" loading="lazy" decoding="async"></button><figcaption><b>黄金数列</b>组织数列与绘图步骤，观察斐波那契数列与螺旋图形的联系。</figcaption></figure><figure><button class="pcard" type="button" data-cap="破敌制胜"><img src="assets/project-caesar-cipher.webp" alt="破敌制胜完整作品案例" width="670" height="1158" loading="lazy" decoding="async"></button><figcaption><b>破敌制胜</b>用字符串与条件判断实现凯撒密码，练习加密、解密与规则推理。</figcaption></figure></div><div class="project-controls"><button type="button" data-project-prev aria-label="上一个案例">‹</button><span data-project-count aria-live="polite">1 / 4</span><button type="button" data-project-next aria-label="下一个案例">›</button></div></div><div class="plain"><h3 class="pt">从“会用公式”，走向“知道为什么这样用”</h3><div class="pb">转盘分区需要考虑角度，结果的产生需要明确规则。孩子在设计、运行和修改中，把数学知识与真实任务连接起来，而不是只记一个答案。</div></div><div class="plain"><h3 class="pt">家长不用懂代码，也能看懂孩子有没有学进去</h3><div class="pb">请孩子演示作品，再问三句话：<b>你想完成什么？最难的地方怎么解决？如果改一个条件，会发生什么？</b><strong class="value-detail">能做出来、能解释、能修改</strong>，比只看画面是否漂亮，更能帮助您了解孩子的掌握情况。<br><br>同时<strong class="value-key">专属老师会定期反馈学习情况</strong>，让家长时刻知道我家孩子学得怎么样了，思维进步了没有，成绩提高了没有等等，直观得看到孩子的成长和进步！</div></div></div></section>
 
-<section class="slide" id="chapter-6"><div class="sbody"><h2>成绩、思维与升学，<em>看看真实变化</em></h2><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="数学113/120：孩子说，编程让我学会了检查"><img src="assets/feedback-math-113.webp" alt="数学113/120：孩子说，编程让我学会了检查" width="400" height="166" loading="lazy" decoding="async"></button><figcaption><b>数学113/120：孩子说，编程让我学会了检查</b>家长反馈中的实际分数为113/120；更值得关注的是孩子开始<strong class="value-detail">主动回看步骤、检查结果</strong>。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="期中考试进步：来自家长的观察"><img src="assets/feedback-exam-progress.webp" alt="期中考试进步：来自家长的观察" width="859" height="103" loading="lazy" decoding="async"></button><figcaption><b>期中考试进步：来自家长的观察</b>“孩子进步挺大的，应该也有这个编程课带来的进步。”</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="从等答案，到先自己想办法"><img src="assets/parent-feedback-independent.webp" alt="从等答案，到先自己想办法" width="717" height="115" loading="lazy" decoding="async"></button><figcaption><b>从等答案，到先自己想办法</b>遇到问题先尝试，解决不了再求助。编程中的调试，也是在练习找原因、改方法。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="学习15个月：独立思考与赛场成长"><img src="assets/growth-aild-progress.webp" alt="学习15个月：独立思考与赛场成长" width="1183" height="1347" loading="lazy" decoding="async"></button><figcaption><b>学习15个月：独立思考与赛场成长</b>这位Python学员从遇到问题依赖父母，到<strong class="value-detail">愿意尝试不同数学方法</strong>，并在教育部白名单赛事AILD复赛与全国决赛取得双金。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="重点中学录取"><img src="assets/admission-jiangsu-path.webp" alt="重点中学录取" width="970" height="300" loading="lazy" decoding="async"></button><figcaption><b>重点中学录取</b>江苏邳州学员凭程序设计一等奖、AILD复赛金牌等经历获得自主招生资格，通过学校专业测试后被录取。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="重点中学录取"><img src="assets/admission-guangxi-policy-conditions.webp" alt="重点中学录取" width="883" height="393" loading="lazy" decoding="async"></button><figcaption><b>重点中学录取</b>学员凭NCT Python二级证书及推荐材料申请科技特长生自主招生，经学校编程专业测试后被录取并进入英才班。</figcaption></figure></div><div class="plain"><h3 class="pt">科技特长怎么与升学相连</h3><div class="pb"><strong class="value-detail">考级+拿证</strong>，可以成为部分学校选拔中考察的简历和招生要求，适用于小升初、中考和高考。</div></div></div></section>
+<section class="slide" id="chapter-6"><div class="sbody">
+<h2>学习前后，<em>哪些变化看得见？</em></h2>
+<p class="slead">先看一组思维测评，再听听不同家庭怎样描述孩子做作业、解决问题时的变化。</p>
+<div class="score-sheet">
+<p class="case-label">某学员思维能力测评 3个月前后对照</p>
+<div class="score-main"><div>学习前<b>73</b></div><span aria-hidden="true">→</span><div>学习后<b>96</b></div><strong>+23 分</strong></div>
+<table aria-label="五项思维能力得分对照，单位为分"><thead><tr><th>测评维度</th><th>学习前</th><th>学习后</th><th>变化</th></tr></thead>
+<tbody><tr><th scope="row">拆解能力</th><td>57</td><td>100</td><td>+43</td></tr>
+<tr><th scope="row">检查纠错</th><td>70</td><td>89</td><td>+19</td></tr>
+<tr><th scope="row">专注坚持</th><td>67</td><td>90</td><td>+23</td></tr>
+<tr><th scope="row">举一反三</th><td>88</td><td>100</td><td>+12</td></tr>
+<tr><th scope="row">空间想象</th><td>85</td><td>100</td><td>+15</td></tr>
+</tbody></table>
 
+<div class="story-media report-pair" data-pics><figure><button class="pcard" type="button" data-cap="学习前 · 73 分"><img src="assets/thinking-before.webp?v=73" alt="学习前 · 73 分" width="2360" height="1491" loading="lazy" decoding="async"></button><figcaption><b>学习前 · 73 分</b></figcaption></figure><figure><button class="pcard" type="button" data-cap="学习后 · 96 分"><img src="assets/thinking-after.webp" alt="学习后 · 96 分" width="2351" height="1464" loading="lazy" decoding="async"></button><figcaption><b>学习后 · 96 分</b></figcaption></figure></div>
+
+</div>
+<h3 class="story-title">学员成长记录 · 从依赖父母到独立解题</h3>
+<dl class="reason-list"><div><dt>学习前</dt><dd>遇到难题时，孩子比较依赖父母，解数学题常常只想到一种方法。</dd></div><div><dt>学习中</dt><dd>孩子从基础练习逐步进入竞赛训练，把数学方法用到编程任务中，尝试不同的解法。</dd></div><div><dt>学习后</dt><dd>成长记录提到，孩子更愿意独立攻克难题，并在 2025 年 AILD 复赛和全国决赛中获得双金。</dd></div></dl>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="学习前后对照与参赛经历"><img src="assets/growth-aild-progress.webp" alt="学习前后对照与参赛经历" width="1183" height="1347" loading="lazy" decoding="async"></button></figure></div>
+<h3 class="story-title">学习习惯有哪些变化？</h3>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>主动阅读</strong>　家长原本没想到，孩子现在会自己找书看了。</figcaption>
+  <button class="pcard" type="button" data-cap="家长说孩子现在会主动看书" style="max-width:354px">
+    <img src="assets/parent-feedback-read.webp" alt="家长说孩子现在会主动看书" width="177" height="50" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>写作表达</strong>　起初，孩子不太适应视频讲解。后来，孩子会自己找资料、纠正错误。家长还注意到，孩子写作和说话更有条理了。</figcaption>
+  <button class="pcard" type="button" data-cap="家长谈孩子如何自己查资料、理清表达">
+    <img src="assets/parent-feedback-video.webp" alt="家长谈孩子如何自己查资料、理清表达" width="585" height="274" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>独立思考</strong>　家长发现，孩子现在能独立完成课程了。碰到难题，孩子会先自己想办法，实在解决不了才来求助。</figcaption>
+  <button class="pcard" type="button" data-cap="家长谈孩子独立完成课程的变化">
+    <img src="assets/parent-feedback-independent.webp" alt="家长谈孩子独立完成课程的变化" width="717" height="115" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>考场发挥</strong>　一位学员回忆，那次数学考试题量大，自己没来得及检查，仍然发挥出了平时的水平。</figcaption>
+  <button class="pcard" type="button" data-cap="学员回忆数学考试时的表现" style="max-width:474px">
+    <img src="assets/feedback-math-time.webp" alt="学员回忆数学考试时的表现" width="237" height="64" loading="lazy" decoding="async">
+  </button>
+</figure>
+<h3 class="story-title">语数英成绩，前后有什么变化？</h3>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>三科成绩</strong>　一位家长对比了孩子去年寒假和这次期末的成绩。数学从 <strong>62&nbsp;分升到 80&nbsp;分</strong>，语文从 <strong>82&nbsp;分升到 84&nbsp;分</strong>，英语从 <strong>76&nbsp;分升到 88&nbsp;分</strong>。</figcaption>
+  <button class="pcard" type="button" data-cap="家长记录的寒假和期末语数英成绩" style="max-width:474px">
+    <img src="assets/feedback-scores-three-subjects.webp" alt="家长记录的寒假和期末语数英成绩" width="237" height="96" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>数学</strong>　一位家长说，孩子把检查的习惯带到了数学作业里。开学以来，作业多次拿到“优＋”，期中数学还考了满分。</figcaption>
+  <button class="pcard" type="button" data-cap="家长分享数学作业评价和期中满分的消息" style="max-width:520px">
+    <img src="assets/feedback-math-midterm.webp" alt="家长分享数学作业评价和期中满分的消息" width="277" height="184" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>英语</strong>　另一位家长说，孩子这次英语考了满分，排在全班第一。开家长会时，有三位老师特别表扬了孩子。</figcaption>
+  <button class="pcard" type="button" data-cap="家长分享孩子英语进步和受到表扬的经历" style="max-width:520px">
+    <img src="assets/feedback-english-full-marks.webp" alt="家长分享孩子英语进步和受到表扬的经历" width="367" height="63" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>检查习惯</strong>　一次满分 120 分的数学考试，孩子考了 113 分。家长问最近为什么发挥得不错，孩子说，学编程让自己学会了检查。</figcaption>
+  <button class="pcard" type="button" data-cap="数学考了 113 分，孩子提到学会了检查" style="max-width:520px">
+    <img src="assets/feedback-math-113.webp" alt="数学考了 113 分，孩子提到学会了检查" width="400" height="166" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>期中反馈</strong>　看到期中成绩后，一位家长给老师留言说孩子进步挺大，还特意提到“应该也有这个编程课带来的进步”。</figcaption>
+  <button class="pcard" type="button" data-cap="家长在期中成绩公布后给老师的留言">
+    <img src="assets/feedback-exam-progress.webp" alt="家长在期中成绩公布后给老师的留言" width="859" height="103" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>Python 学员分享</strong>　一位学员晒出期中成绩，英语 86 分、语文 93 分、数学 99 分。说起编程课，孩子发现，写程序时“还考验单词，还考验数学”。</figcaption>
+  <button class="pcard" type="button" data-cap="Python 学员分享期中成绩和编程课感受">
+    <img src="assets/feedback-student-scores.webp" alt="Python 学员分享期中成绩和编程课感受" width="568" height="157" loading="lazy" decoding="async">
+  </button>
+</figure>
+<h3 class="story-title">长期学习，怎样走到升学选拔？</h3>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>江苏邳州</strong>　这位学员凭程序设计一等奖、AILD 复赛金牌等经历取得科技特长生自主招生资格，通过学校专业测试后被录取。</figcaption>
+  <button class="pcard" type="button" data-cap="江苏邳州学员从取得报名资格到通过专业测试的经历">
+    <img src="assets/admission-jiangsu-path.webp" alt="江苏邳州学员从取得报名资格到通过专业测试的经历" width="970" height="300" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>广西贵港</strong>　中考成绩离目标高中的录取线还差几分，这位学员凭 NCT Python 二级证书和推荐信申请科技特长生自主招生。通过编程专业测试后，她被覃塘高级中学录取，进入英才班。</figcaption>
+  <button class="pcard" type="button" data-cap="广西贵港学员的申请经历及覃塘高级中学招生方案">
+    <img src="assets/admission-guangxi-path.webp" alt="广西贵港学员的申请经历及覃塘高级中学招生方案" width="900" height="895" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>北京理工大学</strong>　这位学员从小学开始接触编程，持续学习了 10 年。高中时，信息学竞赛成绩为他入选北京理工大学自动化专业徐特立英才班提供了支持。进入大学后，他又参与了 AI 自动驾驶赛车的研发。</figcaption>
+  <button class="pcard" type="button" data-cap="从小学接触编程到北京理工大学参与自动驾驶赛车研发">
+    <img src="assets/growth-long-term-bit.webp" alt="从小学接触编程到北京理工大学参与自动驾驶赛车研发" width="1000" height="799" loading="lazy" decoding="async">
+  </button>
+</figure>
+<p class="source-note">各校的报名条件、测试和录取规则以当地当年招生简章为准。</p></div></section>
 <section class="slide" id="chapter-7"><div class="sbody"><h2>师资力量</h2><p class="slead">教研团队决定课程怎样设计，辅导老师陪孩子把每一步学扎实。两者配合，让孩子<strong class="value-detail">遇到困难时有人指导</strong>，<strong class="value-detail">让家长了解学习进展</strong>。</p><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="专家教研团队，为课程设计提供支持"><img src="assets/04-01.webp" alt="专家教研团队，为课程设计提供支持" width="1000" height="894" loading="lazy" decoding="async"></button></figure></div><div class="faculty-selection-summary"><h3 class="faculty-selection-title">2000+ 名教师中，<em>选拔前 5%</em></h3>
         <p class="slead">与北京大学软件工程国家工程研究中心<b>联合共建教研体系</b>；教研团队由<b>哈佛、清华、北大、港大等教育学硕博</b>领衔，课程标准和人才培养通道直接对接。</p>
 
@@ -1319,7 +1513,7 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
   var v=(new URLSearchParams(location.search)).get('price');
   if(v==='1'||v==='quote'||v==='y'){ document.body.classList.add('has-live'); return; }
   var s=document.getElementById('slideQuote');
-  var g=document.querySelector('.nav-seg[data-i="10"]');
+  var g=document.querySelector('.nav-seg[data-i="11"]');
   if(s&&s.parentNode) s.parentNode.removeChild(s);
   if(g&&g.parentNode) g.parentNode.removeChild(g);
 })();

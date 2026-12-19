@@ -1,80 +1,23 @@
 <!DOCTYPE html>
 <!--
-  ================================================================
-  编程猫 · 探月科特班英才计划  |  横向分页 H5
-  ================================================================
-  【图片怎么放】
-  所有图片都是 assets/ 下的独立 .webp 文件（2026-09-27 起不再内嵌 base64）。
-  ⚠️ 发布时必须把 index.html 和 assets/ 整个目录一起上传，缺一个就裂图。
-  加图：把图压成 webp 丢进 assets/，再在对应位置加一行引用即可。
-
-  【七个页面的图片位】（★ 2026-09-29 moon SKU 全新物料）
-    01 项目介绍   循环画廊 6 张   · assets/01-01 ~ 01-06   🟡 沿用 rocket 物料，Vincent 说本页不变
-    02 成长路径   单张整幅 1 张   · assets/02-01           「探月科特班学习规划」1180×947，ar 1.2459
-    03 学习收获   并排双图 2 张   · assets/06-01 + 06-02   （能让孩子收获什么 / 课程学习效果）
-    04 课程体系   循环画廊 6 张   · assets/03-01 ~ 03-06   （原 03-07 思维故事 / 03-08 创意编程思维 已删）
-    05 师资力量   循环画廊 5 张   · assets/04-01 ~ 04-05   🟡 沿用 rocket 物料，Vincent 说本页不变
-    06 赛考规划   循环画廊 3 张   · assets/05-01 ~ 05-03
-                   · 05-01 学习半年冲刺全国性赛考证书  1180×839   ar 1.4064
-                   · 05-02 赛考金牌选手如何养成        1180×1538  ar 0.7672
-                   · 05-03 探月科特班月度赛考计划表    1180×1291  ar 0.9140
-                   （原 rocket 的 05-01~05-07 七张已全部替换，文件仍在 assets 但页面 0 引用）
-    07 品牌实力   循环画廊 13 张  · assets/07-01 ~ 07-13
-                  + assets/logo-orgs.webp（页面顶部「编程猫·北大·UNESCO·IOI」logo 条）
-                  ★ 品牌实力三 SKU 共用，不随 SKU 换图
-    08 报名福利   q-coupon（沿用 rocket 的「800 元优惠券」券面，无班名，可直接复用）
-                  q-f1 ~ q-f10 十张福利图 ★ 从官方海报「科特班-购课福利海报（前30名）」750×2118 抠出：
-                     海报内 2 列 × 5 行卡片，列 x 91..362 / 387..658，行 y 470 / 784 / 1099 / 1415 / 1728（各高 292）
-                     裁出 272×292 → 放大到 502×536（与 Python / rocket 完全同规格，ar 0.9366）
-                     圆角半径 31px 的 rounded_rectangle 做 alpha 遮罩（原图圆角实测 17px × 1.8456 = 31.4）
-                     ⚠️ 卡片顶部橙色标签条占满整宽 → 必须整体圆角遮罩，**不能用自动去底 / floodfill**
-                     ⚠️ 十张的顺序就是海报上「福利一~福利十」的排列顺序（先左后右、先上后下）
-    （03-09 已删；pku-coop 未引用。
-     ★ 2026-09-29 起 08 页「补贴 / 退费说明」是页面原生 HTML 卡片（.qsheet）→
-       q-subsidy / q-refund 两张官方图不再被引用，文件留在 assets 备用）
-
-  【循环画廊怎么改】HTML 只写一份，脚本自动克隆出无缝副本；CSS / JS / 灯箱全站已就位
-    · ⚠️ 每张卡必须写 style="--ar:图片宽÷高"（如 1180×577 → --ar:2.0451）
-      卡片宽 = 行高 × 该比例；漏写会退回兜底 .8，那一张宽度就不对了
-    · 改行高：只改 .gallery 的 --glh（现 180px；上限 190，超了最宽那张会看不全）
-    · 增删图片：只改 .gl-track 里的 <button class="gl-i">，不用动 JS
-    · 除首页外所有图片都加 loading="lazy"（滚到才加载，省流量）
-    · 超长竖图（比例 < 0.5）靠 .gl-i 的 min-width:90px 兜底，避免被压成一条线
-
-  【某页想放并排图（不滚动）】
-  用 <div class="pic2" data-pics> 包 <button class="pcard">，会自动接上点击放大。
-  只放 1 个 .pcard 时它 flex:1 会占满整行（03 页就是这么用的）。
-  单张整幅图直接 <img class="pic">，按原始比例完整显示、不裁切。
-
-  【超长竖图（比例 < 0.3，整张铺开超过 2 屏）】
-  （当前没有页面在用，保留备用——moon SKU 若有超长图可直接套）
-  套在 <div class="pic2" data-pics> 里用 <button class="pcard longpic">：
-  只露顶部 500px（桌面 620px）+ 底部渐隐 + 「轻点看完整长图」，点一下进灯箱看完整原图
-  （灯箱右上角「放大细节」可到原始像素级）。
-  ⚠️ 两个必守项：① 必须包在 [data-pics] 容器里，否则点不开（灯箱只认注册过的容器）；
-                  ② 别用 <img class="pic"> —— 竖长海报按宽铺开动辄 2 屏高。
-  ⚠️ 只有「整张铺开超过 1 屏、截一半看不出重点」的图才用 .longpic；
-     比例 ≥ 0.9 的方图（如 02 页现在的阶段规划海报）用普通 .pcard 即可 —— 渐隐会挡掉图底部内容。
-
-  【新增页面】
-  复制一个 slide 区块（section class="slide"），
-  并在顶部导航里按顺序加一个对应刻度（button class="nav-seg" + aria-label="页名"）。
-  总页数、当前页码、进度条都由 JS 按 slide 数量自动计算，不需要改 JS。
-  （删页同理：整段 section 连同对应的 nav-seg 一起删掉即可。）
-  【封面】
-  A 方案（大字报沉浸红）已定稿；B / C 两套对比方案已删除，
-  要回看对比效果请看同目录的「封面三方案对比.png」。
-  ================================================================
+  编程猫 · 探月科特班英才计划 | 连续纵向课程介绍
+  阅读顺序：认识计划 → 学科价值 → 思维价值 → 时间安排 → 课程详情 → 作品案例 → 学习变化 → 师资力量 → 赛考服务 → 半年3证 → 品牌实力 → 购课权益。
+  默认展示10个章节；?price=1 仅追加第11章购课权益与报价。
+  主LOGO、课程图和素材放在 assets/，发布时需与 index.html 一起上传。
+  关键图片按原比例展开；.story-media[data-pics] 内的 .pcard 复用图片放大层。
+  图片须设置实际 width/height，避免懒加载改变阅读位置；超长竖图使用 .tall 限制桌面宽度。
+  章节按钮按 .slide 的顺序定位，滚动时自动更新当前章节与阅读进度。
+  直播引导沿用原版：展示直播间权益，入口由班主任提供，不在本站办理下单。
 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <script>
-/* URL 规范化：无尾斜杠时（如 /rocket）相对路径 assets/ 会解析到站点根，导致整页裂图 */
+/* URL 规范化：无尾斜杠时（如 /moon）相对路径 assets/ 会解析到站点根，导致整页裂图 */
 (function(){var p=location.pathname;if(p.charAt(p.length-1)!=="/"&&!/\.[a-z0-9]+$/i.test(p)){location.replace(p+"/"+location.search+location.hash);}})();
 </script>
 
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>编程猫 · 探月科特班英才计划</title>
@@ -241,11 +184,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
        </div>
      </div>
    ⚠️ 铁律一：不要给 .gl-track 用 gap，间距写在下层项目的 margin-right 上。
-      否则 -50% 不等于「一个完整周期」，每次循环末尾会抖一下。
+      保证复制后两半宽度一致，滚动复位时不会抖动。
    ⚠️ 铁律二：不要接管横向手势。外层是 scroll-snap 横滑翻页，抢手势会互相打架——
       所以这里只做「自动滚动 + 点击放大」，不响应拖动。
-   ⚠️ 铁律三：动画只用 transform，并配 will-change / translate3d 交给 GPU 合成，
-      用 left 或 margin 做位移在手机上必掉帧。
+   ⚠️ 铁律三：使用容器原生滚动，避免超长 GPU 图层在手机播放视频时被丢弃。
 */
 /* ★ 等高不等宽（方案④）：所有卡片高度统一 = --glh，宽度 = 行高 × 该图比例 --ar。
    卡片比例 == 图片比例，所以图片 100% 填满卡片、没有白框（object-fit:cover 也不会裁到内容）。
@@ -253,25 +195,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
    ⚠️ 每张卡必须在 HTML 上写 style="--ar:0.5609"（= 图片宽÷高，用 Python/PIL 量）。
       没写 --ar 的卡会退回 .8 兜底比例，看起来就是"宽度不对"。
    ⚠️ 行高硬上限 190px：有张图比例 2.05，行高 × 2.05 一旦超过屏宽 390 就永远看不全。*/
-.gallery{position:relative;margin:2px 0 22px;--glh:180px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);
-          mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)}
-.gl-track{display:flex;width:max-content;animation:glMove 38s linear infinite;will-change:transform}
-.gl-track.paused{animation-play-state:paused}
-@keyframes glMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.gallery{position:relative;margin:2px 0 14px;--glh:180px;overflow:hidden}
+/* ⚠️ 不要给 .gallery 加 mask-image 淡出：部分 webview（钉钉/微信）按 luminance 解析，
+   黑色 = 全透明 → 整个画廊直接消失，只剩一块 180px 的空白。2026-11-15 已踩过。*/
+.gl-track{display:flex;width:max-content;--gallery-duration:38s}
 .gl-i{flex:0 0 auto;height:var(--glh,180px);width:calc(var(--glh,180px) * var(--ar,.8));
   min-width:90px;margin-right:10px;padding:0;display:block;border:0;
   border-radius:10px;overflow:hidden;background:#F2EBDC;cursor:zoom-in;
   box-shadow:0 3px 10px rgba(122,22,34,.10);transition:transform .24s ease,box-shadow .24s ease;
   -webkit-tap-highlight-color:transparent;touch-action:pan-x}
-/* 卡片比例平时就等于图片比例（此时 contain 与 cover 完全等价）。
-   本 SKU 素材里有不少竖版长图（课程清单 / 海报，比例窄到 0.25），
-   宽度会被 min-width 撑开——用 cover + top 让它"裁切填满"而不是两侧留白，
-   缩略图至少能看到标题区；点开灯箱仍是完整原图。 */
-.gl-i img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+/* contain 而不是 cover：卡片比例平时就等于图片比例（两者等价），
+   只有 min-width 撑开时才会两侧留白——留白落在米色衬底上，图不会被裁掉。 */
+.gl-i img{width:100%;height:100%;object-fit:contain;display:block}
 .gl-i:active{transform:scale(.96)}
 @media(hover:hover) and (pointer:fine){.gl-i:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(122,22,34,.16)}}
-@media(prefers-reduced-motion:reduce){.gl-track{animation:none}}
 /* 桌面/平板：行高放大一档（宽度由 --ar 自动跟着变，不用改第二处）*/
 @media(min-width:620px){.gallery{--glh:210px}}
 
@@ -287,23 +224,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   -webkit-tap-highlight-color:transparent}
 .pic2 .pcard img{display:block;width:100%;height:auto}
 .pic2 .pcard:active{transform:scale(.985)}
-
-/* ---- 超长竖图预览框（02 页「创造发明者」海报：原图 321×1920，比例只有 0.17）----
-   整张按宽铺开要占 2 个多屏，手机上除了标题之外的字根本看不清。
-   所以只露顶部一段 + 底部渐隐，点一下进灯箱看完整长图
-   （和画廊缩略图同一套思路：object-position:top 露标题区，点开才是完整原图）。*/
-.longpic{position:relative;display:block;width:100%;margin:0;padding:0;
-  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
-  cursor:zoom-in;-webkit-tap-highlight-color:transparent;
-  box-shadow:0 4px 16px rgba(122,22,34,.10);transition:transform .2s ease}
-.longpic img{display:block;width:100%;max-height:500px;object-fit:cover;object-position:top}
-.longpic .lhint{position:absolute;left:0;right:0;bottom:12px;text-align:center;
-  font-size:12.5px;font-weight:600;color:var(--ink-2);pointer-events:none}
-.longpic .lhint b{color:var(--blue)}
-.longpic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:104px;
-  background:linear-gradient(180deg,rgba(255,255,255,0),#fff 76%);pointer-events:none}
-.longpic:active{transform:scale(.99)}
-@media(min-width:620px){.longpic img{max-height:620px}}
 
 /* ---- 深色页（07）里的画廊卡片：底色跟着变深，避免加载中露出米色块 ---- */
 .slide.dark .gl-i{background:#4A1420;box-shadow:0 4px 16px rgba(0,0,0,.32)}
@@ -348,10 +268,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .lb-img{display:block;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:10px;
   background:transparent;box-shadow:0 16px 46px rgba(0,0,0,.55);animation:lbPop .26s cubic-bezier(.2,.8,.3,1) both}
 .lb-img.sm{max-width:min(100%,318px)}   /* 08 页福利卡：源图分辨率有限，别拉满整屏 */
-/* 02 页超长竖图：按宽度铺满打开（配合 .lb-stage 的 overflow:auto 上下拖看），
-   而不是默认的「按高度适配」——否则 321×1920 的海报只剩 119px 宽。 */
-.lb-img.tall{width:100%;max-height:none}
-.lb-img.tall.zoom{width:auto;max-width:none;max-height:none}   /* 放大细节 = 原始像素（321px 宽） */
 @keyframes lbPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 .lb-img.zoom{max-width:none;max-height:none;cursor:zoom-out}
 .lb-cap{position:absolute;left:0;right:0;bottom:0;min-height:76px;z-index:3;display:flex;flex-direction:column;
@@ -619,12 +535,60 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   .media{min-height:150px}
 }
 /* ===== 08 报名福利页（默认不存在，链接带 ?price=1 才出现） ===== */
-/* ★ 2026-09-29 重排（Vincent 拍板）：原来一上来就是「¥3280」，家长立刻进入"贵不贵"的判断，
-   而直播入口却在整页最底部 —— 本页的目的不是报价，是**把家长赶进直播间**。
-   新顺序：① 直播间节奏（19:00 开播即开抢）→ ② 直播间专享（只有直播间下单才有）
-   → ③ 直播间专享价 → ④ 报名即得 10 大福利（降级为常规权益）→ ⑤ 补贴/退费 → ⑥ 直播卡。
-   ★ 抽奖一律写成「下单即获得参与资格」，**不写中奖概率、不写具体时点更容易中**（合规 + 促早）。 */
-/* ① 直播间节奏：时间轴（深色，呼应 07 品牌实力的收尾色） */
+.qhero{background:linear-gradient(168deg,#FFF7E9 0%,#FFE9C8 48%,#FBDBB4 100%);border:1px solid #F0CFA0;
+  border-radius:18px;padding:14px 14px 16px;margin-bottom:18px;box-shadow:0 8px 26px rgba(122,22,34,.10)}
+.qhero .qcpwrap{display:block;position:relative;margin-bottom:12px;border-radius:10px;
+  box-shadow:0 6px 16px rgba(122,22,34,.15);
+  transform-origin:50% 60%;will-change:transform}
+.qhero .qcp{display:block;width:100%;height:auto;border-radius:10px}
+/* 券面动效：入场弹落 → 呼吸浮动 + 光晕呼吸 + 光泽扫过（光用券本身的透明通道当遮罩，只扫在券面上） */
+.qhero.rv-in .qcpwrap{animation:qcpIn .84s cubic-bezier(.2,1.02,.28,1) .34s both,
+                                qcpFloat 4.6s ease-in-out 1.5s infinite,
+                                qcpGlow 4.6s ease-in-out 1.5s infinite}
+@keyframes qcpIn{
+  0%{opacity:1;transform:translateY(-4px) scale(.99)}
+  60%{opacity:1;transform:translateY(3px) rotate(.5deg) scale(1.01)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes qcpFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.01)}}
+@keyframes qcpGlow{
+  0%,100%{box-shadow:0 6px 16px rgba(122,22,34,.15)}
+  50%{box-shadow:0 14px 30px rgba(122,22,34,.30)}}
+.qcshine{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:10px;
+  -webkit-mask-image:url(assets/q-coupon.webp);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;
+  mask-image:url(assets/q-coupon.webp);mask-size:100% 100%;mask-repeat:no-repeat}
+.qcshine:after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:32%;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.68) 50%,rgba(255,255,255,0) 72%);
+  transform:translate3d(-170%,0,0) skewX(-14deg);will-change:transform;
+  animation:qcpShine 3.6s cubic-bezier(.5,.03,.3,1) 1.5s infinite}
+@keyframes qcpShine{
+  0%{transform:translate3d(-170%,0,0) skewX(-14deg)}
+  62%,100%{transform:translate3d(300%,0,0) skewX(-14deg)}}
+/* 长页面中，优惠券进入视口才播放；滚出后暂停。 */
+#slideQuote .qhero:not(.coupon-visible) .qcpwrap,#slideQuote .qhero:not(.coupon-visible) .qcshine:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .qhero.rv-in .qcpwrap{animation:none}
+  .qcshine:after{animation:none;opacity:0}}
+.qline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;color:var(--ink-2)}
+.qline .qold s{text-decoration:line-through;text-decoration-thickness:2px}
+.qcut{background:#C1372F;color:#FFF6E8;font-size:12px;font-weight:700;padding:3px 10px;
+  border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+.qfinal{text-align:center;font-size:48px;font-weight:800;color:#C1372F;line-height:1.08;
+  letter-spacing:-.02em;margin:4px 0 5px}
+.qfinal small{font-size:21px;font-weight:700;margin-right:3px}
+.qsub{text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.7;margin-bottom:13px}
+.qbadges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbadge{background:#fff;border:1px solid #F0D9BE;border-radius:12px;padding:11px 8px;text-align:center;
+  font-size:13.5px;font-weight:800;color:#7A1622;line-height:1.45}
+.qbadge i{display:block;font-style:normal;font-size:11.5px;font-weight:400;color:var(--ink-3);margin-top:3px}
+.qcap{font-size:14.5px;font-weight:800;color:var(--ink);margin:2px 0 10px;text-align:center}
+.qcap em{font-style:normal;color:#C1372F}
+/* 10 大福利：自动轮播条（复用全站画廊组件，只覆盖行高与速度） */
+.qgal{--glh:152px;margin:0 0 8px}
+.qgal .gl-i{background:#FFF4E4;box-shadow:0 4px 14px rgba(122,22,34,.10)}
+.qgal .gl-track{--gallery-duration:30s}
+.qhint{font-size:12px;color:var(--ink-3);line-height:1.7;text-align:center;margin:0 0 16px}
+.qhint b{color:#C1372F}
+/* 官方物料：默认收起，点开才展开（页面更短） */
 /* 08 标题区强化：2026-11-01 Vincent 删掉深红时间轴卡片，改为用标题承载重点 */
 #slideQuote .sbody h2{font-size:30px;line-height:1.26;letter-spacing:-.6px;margin-bottom:13px}
 #slideQuote .sbody h2 .qn{display:block;font-size:17px;font-weight:800;color:#7A1622;
@@ -687,74 +651,30 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .qtag{display:flex;width:fit-content;margin:0 auto 11px;align-items:center;gap:5px;
   background:#7A1622;color:#FFD98A;font-size:11.5px;font-weight:800;letter-spacing:.06em;
   padding:5px 13px;border-radius:20px}
-.qhero{background:linear-gradient(168deg,#FFF7E9 0%,#FFE9C8 48%,#FBDBB4 100%);border:1px solid #F0CFA0;
-  border-radius:18px;padding:14px 14px 16px;margin-bottom:18px;box-shadow:0 8px 26px rgba(122,22,34,.10)}
-.qhero .qcpwrap{display:block;position:relative;margin-bottom:12px;border-radius:10px;
-  box-shadow:0 6px 16px rgba(122,22,34,.15);
-  transform-origin:50% 60%;will-change:transform}
-.qhero .qcp{display:block;width:100%;height:auto;border-radius:10px}
-/* 券面动效：入场弹落 → 呼吸浮动 + 光晕呼吸 + 光泽扫过（光用券本身的透明通道当遮罩，只扫在券面上） */
-.qhero.rv-in .qcpwrap{animation:qcpIn .84s cubic-bezier(.2,1.02,.28,1) .34s both,
-                                qcpFloat 4.6s ease-in-out 1.5s infinite,
-                                qcpGlow 4.6s ease-in-out 1.5s infinite}
-@keyframes qcpIn{
-  0%{opacity:0;transform:translateY(-22px) rotate(-2.4deg) scale(.9)}
-  60%{opacity:1;transform:translateY(3px) rotate(.5deg) scale(1.01)}
-  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
-@keyframes qcpFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.01)}}
-@keyframes qcpGlow{
-  0%,100%{box-shadow:0 6px 16px rgba(122,22,34,.15)}
-  50%{box-shadow:0 14px 30px rgba(122,22,34,.30)}}
-/* 扫光范围 = 券面本身（.qcshine 的 inset:0 已与券图完全重合，四角由 border-radius 裁）。
-   2026-09-28 改用官方券图后，券面不再是「镂空字 + 透金底」，而是一张不透明矩形卡，
-   alpha 遮罩已无意义（且 WebP 会把全不透的 alpha 优化掉）→ 去掉遮罩，行为更确定。 */
-.qcshine{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:10px}
-.qcshine:after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:32%;
-  background:linear-gradient(100deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.68) 50%,rgba(255,255,255,0) 72%);
-  transform:translate3d(-170%,0,0) skewX(-14deg);will-change:transform;
-  animation:qcpShine 3.6s cubic-bezier(.5,.03,.3,1) 1.5s infinite}
-@keyframes qcpShine{
-  0%{transform:translate3d(-170%,0,0) skewX(-14deg)}
-  62%,100%{transform:translate3d(300%,0,0) skewX(-14deg)}}
-/* 动效只在本页跑：切到别页自动暂停（外层 JS 给当前页加 .cur） */
-#slideQuote:not(.cur) .qcpwrap,#slideQuote:not(.cur) .qcshine:after{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){
-  .qhero.rv-in .qcpwrap{animation:none}
-  .qcshine:after{animation:none;opacity:0}}
-.qline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;color:var(--ink-2)}
-.qline .qold s{text-decoration:line-through;text-decoration-thickness:2px}
-.qcut{background:#C1372F;color:#FFF6E8;font-size:12px;font-weight:700;padding:3px 10px;
-  border-radius:20px;letter-spacing:.04em;white-space:nowrap}
-.qfinal{text-align:center;font-size:48px;font-weight:800;color:#C1372F;line-height:1.08;
-  letter-spacing:-.02em;margin:4px 0 5px}
-.qfinal small{font-size:21px;font-weight:700;margin-right:3px}
-.qsub{text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.7;margin-bottom:13px}
-.qbadges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qbadge{background:#fff;border:1px solid #F0D9BE;border-radius:12px;padding:11px 8px;text-align:center;
-  font-size:13.5px;font-weight:800;color:#7A1622;line-height:1.45}
-.qbadge i{display:block;font-style:normal;font-size:11.5px;font-weight:400;color:var(--ink-3);margin-top:3px}
-/* 2026-09-29 22:30 Vincent：「本期超级补贴」整张卡不要了，卡里那几条明细挪到价格卡下面。
-   放进 .qhero 内部、用虚线跟价格区隔开，不再单独占一张卡。
-   ⚠️ 原第 4 条「每班仅招 30 人，招满即关班」与上面胶囊一字不差 → 已去掉，避免同一屏说两遍。 */
+/* 2026-09-29 22:30 Vincent：「本期超级补贴」整张卡不要了 → 卡里那几条明细挪到价格卡下面。
+   放进 .qhero 内部、用虚线与价格区隔开，不再单独占一张卡。
+   ★ 与上面胶囊一字不差的第 4 条「每班仅招 30 人，招满即关班」已去掉（稀缺信息在胶囊里还有），别加回来。 */
 .qhero .qhl{margin:12px 0 0;padding-top:11px;border-top:1px dashed rgba(200,138,42,.45)}
-.qcap{font-size:14.5px;font-weight:800;color:var(--ink);margin:2px 0 10px;text-align:center}
-.qcap em{font-style:normal;color:#C1372F}
-/* 10 大福利：自动轮播条（复用全站画廊组件，只覆盖行高与速度） */
-.qgal{--glh:152px;margin:0 0 8px}
-.qgal .gl-i{background:#FFF4E4;box-shadow:0 4px 14px rgba(122,22,34,.10)}
-.qgal .gl-track{animation-duration:30s}
-.qhint{font-size:12px;color:var(--ink-3);line-height:1.7;text-align:center;margin:0 0 16px}
-.qhint b{color:#C1372F}
-/* 官方物料：默认收起，点开才展开（页面更短） */
+/* 2026-09-29 新增：资金监管卡片（Vincent「退费保障旁边再给一颗定心丸」）。
+   口径取自编程猫官方「接入资金监管」合规物料；仍是页面原生卡片，不挂官方长图。 */
+.qsheet.qsafe{border-color:rgba(229,184,104,.66);background:linear-gradient(180deg,#FFFCF3,#fff)}
+.qguard{display:flex;align-items:center;gap:9px;margin:0 0 10px;padding:10px 12px;
+  background:#FFF4E0;border:1px dashed rgba(229,184,104,.8);border-radius:12px}
+.qguard svg{flex:none;width:25px;height:25px;display:block}
+.qguard .qg-tx{font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.qguard .qg-tx b{color:#7A1622;font-weight:800}
+.qg-badges{display:flex;gap:7px;margin-top:10px}
+.qg-badges span{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:#8A5A18;
+  background:#FFF4E0;border-radius:9px;padding:7px 4px;letter-spacing:.01em}
 /* 11-01 Vincent：「把这一项删掉」→ 折叠条去掉，两张保障卡直接常显 */
 .qfold{margin-top:12px}
 .qfold .pcard{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;
   border-radius:12px;overflow:hidden;margin-bottom:11px;transition:transform .18s}
 .qfold .pcard img{display:block;width:100%;height:auto}
 .qfold .pcard:active{transform:scale(.985)}
-/* 补贴 / 退费说明：2026-09-29 改用页面原生卡片。官方图（q-subsidy / q-refund）印的是
-   「Python 科特班」+ 旧价 ¥4980/¥1000/¥3980，与本页 ¥4080/¥800/¥3280 直接冲突 →
-   重排成 HTML，口径与本页一致，也不再多挂两张图。 */
+/* 补贴 / 退费说明：2026-09-29 改用页面原生卡片（与 rocket 版一致）。
+   原官方图（q-subsidy / q-refund）是长图，手机上字要横向放大才看得清 →
+   重排成 HTML，口径与本页一致，两个 SKU 观感统一。 */
 .qsheet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;
   margin-bottom:11px;box-shadow:0 3px 12px rgba(122,22,34,.06)}
 .qsheet h4{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
@@ -772,17 +692,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .qul li+li{margin-top:5px}
 .qul li:before{content:"";position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:#E5B868}
 .qul b{color:#7A1622;font-weight:800}
-/* 2026-09-29 新增：资金监管卡片（Vincent「退费保障旁边再给一颗定心丸」）。
-   口径取自编程猫官方「接入资金监管」合规物料；仍是页面原生卡片，不挂官方长图。 */
-.qsheet.qsafe{border-color:rgba(229,184,104,.66);background:linear-gradient(180deg,#FFFCF3,#fff)}
-.qguard{display:flex;align-items:center;gap:9px;margin:0 0 10px;padding:10px 12px;
-  background:#FFF4E0;border:1px dashed rgba(229,184,104,.8);border-radius:12px}
-.qguard svg{flex:none;width:25px;height:25px;display:block}
-.qguard .qg-tx{font-size:12.5px;line-height:1.7;color:var(--ink-2)}
-.qguard .qg-tx b{color:#7A1622;font-weight:800}
-.qg-badges{display:flex;gap:7px;margin-top:10px}
-.qg-badges span{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:#8A5A18;
-  background:#FFF4E0;border-radius:9px;padding:7px 4px;letter-spacing:.01em}
 .qnote{font-size:12.5px;color:var(--ink-3);line-height:1.85;text-align:center;padding:0 8px}
 /* ===== 直播间入口（08 页底部主卡 + 全站常驻悬浮胶囊） ===== */
 .qlive{margin-top:16px;border-radius:16px;position:relative;overflow:hidden;
@@ -794,8 +703,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .qlive .qclock{flex:none;width:60px;height:60px;border-radius:50%;
   background:radial-gradient(circle at 32% 28%,#FFF3D2,#F0C46E 58%,#C68A2A);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:0;padding:0;font-family:inherit;cursor:pointer;
   box-shadow:0 4px 12px rgba(0,0,0,.22);animation:qliveRing 2.4s ease-in-out infinite}
-.qlive .qclock b{font-size:19px;font-weight:800;color:#7A1622;line-height:1;letter-spacing:-.02em}
+.qlive .qclock:focus-visible{outline:3px solid #FFF3D2;outline-offset:4px}
+.qlive .qclock b{font-size:16px;white-space:nowrap;font-weight:800;color:#7A1622;line-height:1;letter-spacing:-.02em}
 .qlive .qclock i{font-style:normal;font-size:10px;font-weight:700;color:#8A5A18;margin-top:2px}
 .qlive .qtxt{flex:1;min-width:0}
 .qlive .qtxt h3{margin:0 0 5px;font-size:16.5px;font-weight:800;color:#FFF6E8;letter-spacing:.01em;line-height:1.35}
@@ -808,22 +719,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .qlive .qgo:active{transform:scale(.985)}
 @keyframes qliveRing{0%,100%{box-shadow:0 4px 12px rgba(0,0,0,.22)}
   50%{box-shadow:0 4px 12px rgba(0,0,0,.22),0 0 0 7px rgba(255,214,138,.15)}}
-/* 2026-09-29 改为**全宽吸底条**（Vincent 定的文案「已知晓，晚上预约直播抢报名额！」较长，
-   右下角小胶囊装不下；全宽条也更像行动按钮，全程跟着不用滑到底） */
-.qlivebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;
-  display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;border:0;cursor:pointer;
-  background:linear-gradient(135deg,#C1372F 0%,#A82A26 55%,#7A1622 100%);color:#FFF6E8;
-  border-radius:26px;padding:12px 16px;font-size:14px;font-weight:800;letter-spacing:.02em;
-  box-shadow:0 8px 22px rgba(122,22,34,.38);
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .32s ease,visibility 0s linear .32s}
-.qlivebar .dot{width:6px;height:6px;border-radius:50%;background:#FFD98A;flex:none}
-/* ★ 只在报价版「最后一页」出现：body.has-live.at-live（at-live 由 setActive 按当前页开关） */
-body.has-live.at-live .qlivebar{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s;
-  animation:qlivePulse 2.2s ease-in-out infinite}
-/* 只有最后一页底部要多留胶囊的高度，免得压住正文最后一行 */
-body.has-live.at-live .sbody{padding-bottom:104px}
-@keyframes qlivePulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .qlive-tip{position:fixed;left:50%;bottom:100px;transform:translate(-50%,10px);z-index:200;
   background:rgba(42,26,18,.94);color:#FFF6E8;font-size:13px;font-weight:700;line-height:1.6;
   padding:11px 16px;border-radius:12px;opacity:0;transition:opacity .28s,transform .28s;
@@ -832,7 +727,7 @@ body.has-live.at-live .sbody{padding-bottom:104px}
 @media(max-width:600px){
   .qlive{padding:14px 13px 13px}
   .qlive .qclock{width:54px;height:54px}
-  .qlive .qclock b{font-size:17px}
+  .qlive .qclock b{font-size:16px}
   .qlive .qtxt h3{font-size:15.5px}
   .qlive .qtxt p{font-size:12px}
   .qlive .qgo{font-size:14px;padding:10px 8px}
@@ -845,36 +740,217 @@ body.has-live.at-live .sbody{padding-bottom:104px}
   .qcap{font-size:13.5px}
 }
 @media(min-width:620px){.qgal{--glh:172px}}
+/* Supplied primary identity: preserve the full lockup and its clear background. */
+.brand-logo{display:block;height:auto;max-width:100%;background:#fff;border-radius:6px}
+.cvA-top .brand-logo{width:360px;padding:10px 12px}
+.nav-brand .brand-logo{width:180px;padding:5px 7px}
+
+/* Continuous course story: one scroll direction, readable images, named chapter links. */
+html,body{height:auto;overflow:visible}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+.cover{position:relative;inset:auto;min-height:88svh;z-index:0}
+.cover .cvA-mid{margin:64px 0;transform:none}
+.cover .cvA-top{margin-bottom:0}
+.cover .cvA-title{font-size:clamp(48px,7vw,72px)}
+.cover .cvA-mark{bottom:100px}
+.cover .cvA-foot{max-width:720px}
+.deck,.deck.on{position:relative;inset:auto;display:block;opacity:1;pointer-events:auto}
+.nav{position:sticky;top:0;z-index:50;padding-top:8px}
+.nav-top,.nav-row{max-width:960px;margin:auto}
+.nav-row{display:block;padding:0 16px 8px}
+.nav-cur{display:none}
+.nav-segs{gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.nav-segs::-webkit-scrollbar{display:none}
+.nav-seg,.nav-seg.on{width:auto;min-width:max-content;min-height:44px;height:auto;padding:8px 12px;border-radius:6px;font-size:13px;line-height:1.4;color:#fff3dc;background:transparent}
+.nav-seg.on{background:#fff1d2;color:#721b22;font-weight:700}
+.nav-seg.done{background:transparent}
+.nav-seg:focus-visible,.pcard:focus-visible,.cvA-btn:focus-visible{outline:3px solid #cd8131;outline-offset:3px}
+.nav-prog i{width:0;transition:none}
+.track{display:block;overflow:visible;scroll-snap-type:none}
+.slide{width:100%;height:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;overscroll-behavior:auto;scroll-margin-top:140px}
+.slide+.slide{border-top:1px solid var(--line)}
+.sbody{max-width:760px;padding:56px 24px}
+.sbody h2{font-size:clamp(26px,4vw,34px);margin-bottom:24px;line-height:1.4}
+.slead{font-size:16px;line-height:1.9}
+.stag{display:none}
+.story-media{margin:28px 0 40px;display:block}
+.story-media figure{margin:0 0 32px}
+.story-media .pcard{display:block;width:100%;padding:0;background:transparent;cursor:zoom-in;border:0;border-radius:8px;overflow:hidden;box-shadow:none}
+.story-media .pcard img{display:block;width:100%;height:auto;object-fit:contain}
+.story-media figcaption{font-size:14px;line-height:1.8;color:var(--ink-2);margin-top:12px}
+.story-media figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.story-media .media-hint{font-size:12px;color:var(--ink-3);margin-top:8px}
+.pic2{display:block}
+.pic2 .pcard{margin-bottom:20px}
+.pic{margin:24px 0}
+.rv-item,.rv-item.rv-in{opacity:1;transform:none;transition:none}
+.slide.in .stat,.slide.in .col,.slide.in .dgrid>div,.slide.in .hgrid>div{animation:none;opacity:1;transform:none}
+.arrow,.swipehint{display:none!important}
+.chapter-end{font-size:14px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.chapter-end a{color:var(--blue);text-underline-offset:4px}
+@media(min-width:800px){.cover{padding:48px max(32px,calc((100vw - 960px)/2))}.nav-page{font-size:13px}.nav-brand .brand-logo{width:220px}.sbody{padding:72px 24px}}
+@media(max-width:480px){.sbody{padding:40px 20px}.cover{min-height:82svh;padding:32px 24px}.cover .cvA-mid{margin:56px 0}.cover .brand-logo{width:100%}.cvA-facts{font-size:12px}.cvA-facts em{padding:0 5px}.nav-brand .brand-logo{width:180px}.nav-top{padding-bottom:4px}.nav-seg,.nav-seg.on{padding:8px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv>b,.fu{opacity:1;transform:none}}
+
+
+.benefit-grid .story-media{margin:20px 0}.benefit-grid figcaption{font-size:13px}.benefit-grid figcaption b{font-size:14px}
+@media(min-width:640px){.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.benefit-grid .story-media{margin:0}}
+
+.lb-nav[hidden]{display:none}
+
+.story-media.tall .pcard{max-width:440px;margin-inline:auto}
+/* Parent-facing story additions reuse the established type, palette and image viewer. */
+.cover-intro{max-width:620px;margin-top:24px;font-size:clamp(17px,2.4vw,22px);line-height:1.8;color:#fff3dc}
+.plain .pt{font-size:17px;font-weight:700;line-height:1.6}
+.evidence-note{font-size:13px;line-height:1.8;color:var(--ink-2);margin:20px 0}
+.course-details{margin:24px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.course-details summary{cursor:pointer;padding:16px 0;font-size:15px;font-weight:700;min-height:48px}
+.course-details summary:focus-visible,.qgo:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.course-details .pb{padding:0 0 20px;font-size:14px;line-height:1.9;color:var(--ink-2)}
+.certificate-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.certificate-grid .story-media{margin:0 0 20px}
+.certificate-grid figcaption b{font-size:14px}
+.certificate-grid figcaption{font-size:13px}
+.scholarship-benefit{margin:20px 0}
+.scholarship-art{aspect-ratio:492/530;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--blue-soft);color:var(--blue-deep);border-radius:8px}
+.scholarship-art span{font-size:16px}
+.scholarship-art strong{font-size:clamp(42px,8vw,72px);line-height:1.2;letter-spacing:-.02em}
+.scholarship-art small{font-size:20px;margin-left:4px}
+.scholarship-art>b{font-size:26px}
+.scholarship-benefit figcaption{font-size:13px;line-height:1.8;color:var(--ink-2);margin-top:12px}
+.scholarship-benefit figcaption b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.scholarship-line{font-size:17px;margin:20px 0;color:var(--blue-deep)}
+.scholarship-line b{display:block;font-size:26px;margin-top:4px}
+.qexcl h3{font-size:18px;line-height:1.6;margin-bottom:12px}
+.qexcl h3 em{font-style:normal;color:var(--blue)}
+.story-media .media-hint{color:var(--ink-2)}
+@media(min-width:640px){.scholarship-benefit{margin:0}}
+@media(max-width:480px){.certificate-grid{gap:16px}.certificate-grid figcaption{font-size:12px}.certificate-grid figcaption b{font-size:13px}.cover-intro{font-size:17px}}
+
+.plan-intro p+p{margin-top:18px}.plan-rights{margin:0;padding-left:1.4em}.plan-rights li+li{margin-top:14px}.benefits-poster{margin-top:28px}.qlive .qclock b{max-width:100%;font-variant-numeric:tabular-nums}.qlive .qclock i{white-space:nowrap}
+
+.cover{min-height:100svh;box-sizing:border-box}.cover-intro{max-width:100%}.cover-intro span{display:inline}
+@media(max-width:620px){.cover{min-height:100svh;padding:28px 20px}.cover .cvA-mid{margin:40px 0}.cover .cvA-title{font-size:clamp(44px,12vw,62px)}.cover-intro{font-size:clamp(12px,3.3vw,18px);line-height:1.9;letter-spacing:0}.cover-intro span:first-child{white-space:nowrap}.cover .cvA-facts{font-size:clamp(10px,2.75vw,13px)}.cvA-vt{right:6px}.cover .cvA-top{margin-top:0}}
+
+.project-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:24px 0 0;overscroll-behavior-x:contain}.project-strip::-webkit-scrollbar{display:none}.project-strip figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0}.project-strip .pcard{height:clamp(380px,60svh,580px);background:#fff}.project-strip .pcard img{width:100%;height:100%;object-fit:contain}.project-controls{display:flex;align-items:center;justify-content:center;gap:24px;margin:16px 0 32px;color:var(--ink-2);font-size:14px}.project-controls button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font:24px inherit;cursor:pointer}
+
+/* 本轮：手机章节间距、奖学金票券与轻互动。 */
+.story-media{margin:22px 0 26px}.story-media figure{margin:0 0 22px}.story-media figure:last-child{margin-bottom:0}
+.sbody{padding-top:40px;padding-bottom:40px}.sbody>:last-child{margin-bottom:0}
+.scholarship-ticket{isolation:isolate;padding:18px 16px;text-align:center;color:#fff4d5;background:linear-gradient(125deg,#d72727,#a6091b);border:2px solid #e8b665;outline:1px dashed #ffe1a3;outline-offset:-7px;box-shadow:0 6px 16px #90122126}
+.scholarship-ticket>span{display:block;font-size:13px;letter-spacing:2px}.scholarship-ticket strong{display:block;font:800 64px/1.1 Georgia,serif;color:#ffe8a2}.scholarship-ticket strong small{font-size:26px}.scholarship-ticket>b{font-size:20px;letter-spacing:2px}
+.growth-play{position:relative;text-align:center;padding:40px 10px 16px;margin:24px 0 0;border-top:1px solid #e8d6bc}
+.growth-btn{position:relative;min-height:52px;padding:12px 25px;border:1px solid #e7b15c;border-radius:30px;background:linear-gradient(160deg,#a71928,#761523);box-shadow:0 5px 0 #50101b;color:#fff1cd;font-family:inherit;font-size:18px;font-weight:700;line-height:1.4;cursor:pointer;touch-action:manipulation}
+.growth-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #50101b}.growth-btn.is-shaking{animation:reward-shake .3s ease-out}
+.growth-sound{display:block;margin:16px auto 0;padding:7px 12px;min-height:44px;background:none;border:0;color:#715039;font-size:12px;cursor:pointer}
+.growth-floats{position:absolute;left:0;right:0;top:0;pointer-events:none}.growth-float{display:block;position:absolute;top:16px;left:0;right:0;color:#a71928;font-size:21px;font-weight:800;animation:reward-rise 1s ease-out forwards;text-shadow:0 1px #fff8e9}
+.growth-play .evidence-note{font-size:11px;margin:6px 0 0}
+@keyframes reward-rise{0%{opacity:0;transform:translateY(20px) scale(.85)}20%{opacity:1}100%{opacity:0;transform:translateY(-35px) scale(1.06)}}
+@keyframes reward-shake{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}65%{transform:rotate(-2deg)}85%{transform:rotate(2deg)}}
+@media(max-width:480px){.sbody{padding-top:30px;padding-bottom:30px}.story-media{margin:18px 0 22px}.sbody h2{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.growth-btn.is-shaking{animation:none}.growth-float{animation:none;opacity:1;transform:none}}
+/* 老版模块适配纵向手机阅读，画廊限于当前章宽度。 */
+#chapter-10 .gallery,#slideQuote .gallery{overflow:hidden;max-width:100%}
+#chapter-9 .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#chapter-9 .stat{display:block;text-align:center;padding:15px 6px}
+#chapter-9 .stat .n{margin-bottom:5px;font-size:22px}
+#chapter-9 .stat .t{text-align:center;font-size:11px}
+
+.faculty-selection-title{font-size:23px;line-height:1.4;margin-bottom:16px}.faculty-selection-title em{font-style:normal;color:var(--blue)}
+.faculty-selection-summary{margin:24px 0}.faculty-selection-summary .tagline{margin-bottom:24px}
+.qlive .qclock b{font-size:13px;letter-spacing:-.04em}
+
+/* 重点先读：深红标核心价值，深棕加粗支撑信息，沿用原有品牌配色。 */
+.sbody strong.value-key{font-weight:800;color:#9F2228}
+.sbody strong.value-detail{font-weight:750;color:var(--ink)}
+.slide.dark .sbody strong.value-key{color:#FFE1A3}
+.slide.dark .sbody strong.value-detail{color:#FFF3DC}
+.qlive strong.value-detail{color:#FFF3DC}
+.qlive .qclock:active,.qlive .qclock.is-pressed{animation:none;transform:translateY(2px) scale(.9);box-shadow:inset 0 3px 7px rgba(90,41,8,.3),0 1px 3px rgba(0,0,0,.18)}
+@media(prefers-reduced-motion:reduce){.qlive .qclock:active,.qlive .qclock.is-pressed{transform:none}}
+.course-system-video{display:block;width:100%;height:auto;margin-top:28px;aspect-ratio:16/9;background:#241a16;border-radius:12px}
+/* 让探月作品按完整比例展示，手机上保持封面文案的两行排版。 */
+.project-strip .pcard{height:auto;aspect-ratio:706/860;max-height:580px;background:transparent}
+.project-strip figure{margin:0}
+.project-controls button{font-size:24px;line-height:1}
+#chapter-10 .gallery,#slideQuote .gallery{overflow-x:auto;scrollbar-width:none}
+.gallery .gl-i{touch-action:auto}
+.gallery::-webkit-scrollbar{display:none}
+@media(max-width:360px){.cover-intro{font-size:3.35vw}}
+</style>
+<style>
+.score-sheet{border:1px solid var(--line-2);border-radius:16px;background:linear-gradient(160deg,#fff6e5,#fff 60%);padding:clamp(14px,4vw,26px);margin:20px 0;color:var(--ink)}
+.case-label,.source-note,.score-sheet small{display:block;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.case-label{color:var(--blue-deep);font-weight:700;letter-spacing:.03em}
+.story-title{font-size:clamp(18px,3vw,21px);line-height:1.55;margin:10px 0}
+.story-title{margin-top:34px;color:var(--blue-deep)}
+.case-proof{margin:18px 0 28px}
+.case-proof + .case-proof{border-top:1px solid var(--line);padding-top:22px}
+.case-proof figcaption{margin:0 0 12px;font-size:16px;line-height:1.8}
+.case-proof figcaption>strong:first-child{color:var(--blue-deep)}
+.case-proof .pcard{margin-inline:auto}
+.case-copy,.reason-list{font-size:15px;line-height:1.8;color:var(--ink-2)}
+.reason-list{margin:15px 0 22px}
+.reason-list div{display:grid;grid-template-columns:4.2em 1fr;gap:12px;border-top:1px solid var(--line);padding:13px 0}
+.reason-list dt{font-weight:700;color:var(--ink)}
+.reason-list dd{margin:0}
+.score-main{display:flex;gap:clamp(10px,4vw,32px);align-items:center;font-size:13px;color:var(--ink-2);margin:18px 0}
+.score-main b{display:block;font-size:clamp(34px,9vw,48px);line-height:1.2;font-variant-numeric:tabular-nums}
+.score-main span{font-size:24px}
+.score-main div:last-of-type,.score-main strong,.score-sheet td:last-child{color:var(--blue-deep);font-weight:750}
+.score-main strong{margin-left:auto;background:#fce9db;padding:5px 9px;border-radius:6px;font-size:16px}
+.score-sheet table{width:100%;border-collapse:collapse;font-size:clamp(13px,3.6vw,16px);font-variant-numeric:tabular-nums;margin:14px 0}
+.score-sheet th,.score-sheet td{text-align:right;padding:10px 0;border-bottom:1px solid var(--line)}
+.score-sheet th:first-child{text-align:left}
+.score-sheet thead{color:var(--ink-2)}
+.story-media.report-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 10px}
+.report-pair figure{margin:0}
+.report-pair figcaption b{font-size:13px;text-align:center}
+.report-pair .pcard{border:1px solid var(--line)}
+.transfer{border-top:1px solid var(--line-2);padding:24px 0 28px}
+.transfer:last-of-type{padding-bottom:0}
+#thinking h2 em{font-size:min(7.45vw,1em)}
+.transfer p:nth-last-child(2) b{color:var(--blue-deep)}
+.transfer p.everyday b{color:#84500f}
+.thinking-summary{margin-top:30px;padding:22px 20px;border-radius:16px;background:linear-gradient(135deg,#fff2df,#f0f8f7);border:1px solid var(--line-2)}
+.thinking-summary h3{margin:0 0 10px;color:var(--blue-deep);font-size:21px}
+.thinking-summary p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.9}
+.transfer .transfer-skill{color:var(--blue);font-size:15px;font-weight:750;letter-spacing:.04em;margin:0}
+.transfer h3{font-size:clamp(19px,3.5vw,23px);line-height:1.45;margin:5px 0 14px;color:var(--ink)}
+.transfer .story-media{margin:0 0 15px}
+.transfer p{color:var(--ink-2);font-size:16px;line-height:1.8;margin:10px 0 0}
+.transfer b{color:#126b69;margin-right:.65em}
+
+.transfer .pcard{border-radius:12px}
 </style>
 </head>
 <body>
 
-<!-- ==================== 封面（3 套，用 #a / #b / #c 切换） ==================== -->
+<!-- ==================== 封面 ==================== -->
 
 <!-- A · 大字报 -->
 <div class="cover cvA" id="cover" data-v="a">
   <div class="cvA-mark">2026</div>
   <div class="cvA-head">
     <div class="cvA-top">
-      <span class="rv d1"><b>CODEMAO 编程猫</b></span>
-      <i></i>
+      <img class="brand-logo rv d1" src="assets/pku-dianmao-lab.png" alt="北京大学 × 点猫科技 · 人工智能教育联合实验室" width="3201" height="650">
     </div>
-    <div class="cvA-kicker rv d2"><b>编程 · 英才培养方案</b></div>
   </div>
   <div class="cvA-mid">
     <h1 class="cvA-title">
       <span class="rv d2"><b class="w">探月科特班</b></span>
       <span class="rv d3"><b class="g">英才计划</b></span>
     </h1>
+    <p class="cover-intro fu f4"><span>把编程学习、学科知识、思维训练和赛考升学规划</span><br><span>结合起来的培养计划</span></p>
     <div class="cvA-rule gr"></div>
     <div class="cvA-facts fu f4">
-      <span>6 个月周期</span><em>·</em><span>3 张国家级证书</span><em>·</em><span>50+ 个编程作品</span>
+      <span>6个月周期</span><em>·</em><span>150+个知识点</span><em>·</em><span>3张国家级证书</span>
     </div>
   </div>
   <div class="cvA-vt">TALENT PROGRAM</div>
   <div class="cvA-foot">
-    <button class="cvA-btn fu f5" data-start>开始浏览 <b>→</b></button>
-    <div class="cvA-swipe fu f5"><i>←</i> 左右滑动浏览全部内容 <i>→</i></div>
+    <button class="cvA-btn fu f5" data-start>看看孩子会怎样学 <b>↓</b></button>
+    <div class="cvA-swipe fu f5">向下阅读，了解完整培养方案</div>
     <a class="cvA-beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">湘ICP备2026040882号-1</a>
   </div>
 </div>
@@ -884,230 +960,202 @@ body.has-live.at-live .sbody{padding-bottom:104px}
 <div class="deck" id="deck">
   <nav class="nav">
     <div class="nav-top">
-      <div class="nav-brand"><i></i>编程猫 · 探月科特班英才计划</div>
-      <div class="nav-page"><b id="pgNow">01</b> / <b id="pgAll">07</b></div>
+      <div class="nav-brand" title="探月科特班英才计划"><img class="brand-logo" src="assets/pku-dianmao-lab.png" alt="北京大学 × 点猫科技 · 人工智能教育联合实验室" width="3201" height="650"></div>
+      <div class="nav-page"><b id="pgNow">01</b> / <b id="pgAll">12</b></div>
     </div>
     <div class="nav-row">
       <div class="nav-cur" id="navCur">项目介绍</div>
-      <div class="nav-segs" id="navTabs">
-        <button class="nav-seg on" data-i="0" aria-label="项目介绍"></button>
-        <button class="nav-seg" data-i="1" aria-label="成长路径"></button>
-        <button class="nav-seg" data-i="2" aria-label="学习收获"></button>
-        <button class="nav-seg" data-i="3" aria-label="课程体系"></button>
-        <button class="nav-seg" data-i="4" aria-label="师资力量"></button>
-        <button class="nav-seg" data-i="5" aria-label="赛考规划"></button>
-        <button class="nav-seg" data-i="6" aria-label="品牌实力"></button>
-        <button class="nav-seg" data-i="7" aria-label="报名福利"></button>
+      <div class="nav-segs" id="navTabs" aria-label="课程介绍章节">
+<button class="nav-seg" data-i="0" aria-label="认识计划">认识计划</button>
+<button class="nav-seg" data-i="1" aria-label="学科价值">学科价值</button>
+<button class="nav-seg" data-i="2" aria-label="思维价值">思维价值</button>
+<button class="nav-seg" data-i="3" aria-label="时间安排">时间安排</button>
+<button class="nav-seg" data-i="4" aria-label="课程详情">课程详情</button>
+<button class="nav-seg" data-i="5" aria-label="作品案例">作品案例</button>
+<button class="nav-seg" data-i="6" aria-label="学习变化">学习变化</button>
+<button class="nav-seg" data-i="7" aria-label="师资力量">师资力量</button>
+<button class="nav-seg" data-i="8" aria-label="赛考服务">赛考服务</button>
+<button class="nav-seg" data-i="9" aria-label="半年3证">半年3证</button>
+<button class="nav-seg" data-i="10" aria-label="品牌实力">品牌实力</button>
+<button class="nav-seg" data-i="11" aria-label="购课权益">购课权益</button>
       </div>
     </div>
     <div class="nav-prog"><i id="navProg"></i></div>
   </nav>
 
-  <div class="track" id="track">
+  <div class="track" id="track" role="main">
+<section class="slide" id="chapter-1"><div class="sbody">
+<h2>科特班 · 英才计划，<em>是什么</em></h2>
+<div class="slead plan-intro">
+<p>科特班 · 英才计划是点猫科技在“<strong class="value-key">与北京大学联合共建人工智能实验室</strong>”的背景下，全新设立的人才选拔体系。面向在编程学习中展现出突出思维能力和探索兴趣的孩子，通过专项能力评估后入班。</p>
+<p>依托点猫科技独家资源，入班学员可优先享受<strong class="value-key">实验室最新研发成果、教研资源及赛事通道</strong>（登记考级组织代码0001），是培养高级人才的重点班级。</p>
+<p>2026年NCT通过率96%，教育部白名单省赛获奖率95%、国赛获奖率99%；<br>信奥赛CSP-J一等奖平均分277分，超出一等奖分数线187分，CSP-S一等奖平均分246分，超过一等奖分数线186分。</p>
+<p>等考、白名单、信奥赛均为行业第一（*官方数据认证），被誉为<strong class="value-key">少儿编程行业的黄埔军校。</strong></p>
+</div>
+<div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="编程猫科特班英才计划介绍"><img src="assets/plan-overview-current.webp" alt="编程猫科特班英才计划介绍" width="750" height="3301" loading="lazy" decoding="async"></button></figure></div>
+<div class="plain"><h3 class="pt">核心权益</h3><ul class="plan-rights pb">
+<li>优先享受点猫科技与北大联合人工智能实验室最新研发成果、教研资源及赛事通道。</li>
+<li>基于北大联合教研的课程体系，师资配备与培养路径更具针对性。</li>
+<li>与联合实验室共研的赛考人才培养体系，进班学员享有考级备考等专项资源权益，通过试学期学习能力评估后会获得“<strong class="value-detail">赛考种子选手认证</strong>”。</li>
+</ul></div>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" aria-label="放大学员认证示例" data-cap=""><img src="assets/plan-certification.webp" alt="青少年人工智能编创培养计划学员认证示例" loading="lazy" decoding="async" width="1224" height="869"></button></figure></div>
+<div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="科特班和常规班的区别"><img src="assets/plan-class-comparison.webp" alt="科特班和常规班的区别" width="1080" height="748" loading="lazy" decoding="async"></button></figure></div>
+</div></section>
 
-    <!-- ===== 01 项目介绍 ===== -->
-    <section class="slide">
-      <div class="sbody">
-        <span class="stag">01 · 项目介绍</span>
-        <h2>探月科特班 · <em>英才计划</em></h2>
-        <p class="slead">点猫科技联合重点中小学打造，依托「与北京大学联合共建人工智能实验室」背景全新设立的人才选拔培养班型——<b>内部培养高级人才的重点班级</b>。</p>
+<section class="slide" id="chapter-2"><div class="sbody"><h2>编程与学科，<em>1+1&gt;2</em></h2><p class="slead">编程把学科知识变成能运行的作品，也把<b>读懂问题、理清步骤、验证答案、检查错误</b>变成反复练习的过程。让学科学习不再枯燥，从而<strong class="value-key">提高对语数英的学习兴趣</strong>。</p><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="数学知识，不只在书上见过，还要亲手用过"><img src="assets/project-calculator.webp" alt="数学知识，不只在书上见过，还要亲手用过" loading="lazy" decoding="async" width="706" height="850"></button><figcaption><b>数学知识，不只在书上见过，还要亲手用过</b>在《趣味计算器》里，孩子要用数字、运算符和条件判断完成四则运算。孩子可以修改数字、观察结果，再解释为什么会这样。<strong class="value-detail">当孩子学会解释数学，就真正学会了数学！</strong></figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="科学：用动画理解火箭发射"><img src="assets/project-rocket.webp" alt="科学：用动画理解火箭发射" loading="lazy" decoding="async" width="706" height="853"></button><figcaption><b>科学：用动画理解火箭发射</b>在《火箭发射》里，把科学知识变成可观察的画面。孩子用积木安排倒计时、点火和升空，理解火箭发射的过程。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="英语：在有用途的场景中反复接触英语词汇"><img src="assets/subject-english-vocabulary.webp" alt="英语：在有用途的场景中反复接触英语词汇" width="665" height="210" loading="lazy" decoding="async"></button><figcaption><b>英语：在有用途的场景中反复接触英语词汇</b>在《英语卡牌消消乐》里，孩子把英文单词与图片配对，<strong class="value-detail">在实际使用中理解和记忆</strong>。<br><br>孩子还要记住翻开的卡牌，用条件判断检查配对结果，在反复使用中熟悉单词。</figcaption></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="语文：读清条件，把过程说清楚"><img src="assets/subject-reading-logic.webp" alt="语文：读清条件，把过程说清楚" width="667" height="257" loading="lazy" decoding="async"></button><figcaption><b>语文：读清条件，把过程说清楚</b>理解任务要求，分清条件与顺序，再向老师和家长讲解作品的设计和步骤，练习有条理地理解与表达。语文靠的是<strong class="value-detail">理解能力和表达</strong>，提高理解能力，自然就会了语文。</figcaption></figure></div><div class="plain"><h3 class="pt">让抽象的知识，看得见、改得动</h3><div class="pb"><b>坐标</b>决定图形画在哪里，<b>角度</b>决定线条转向哪里，<b>规律</b>决定图形怎样继续。孩子要把知识用对，程序才能呈现自己的想法。一次次运行和修改，让“记住一个概念”多了“用它解决问题”的练习。</div></div><div class="growth-play"><button type="button" class="growth-btn" data-increment="学习成绩+5分">点击提高学习成绩<span aria-hidden="true"> ＋</span></button><div class="growth-floats" aria-hidden="true"></div></div></div></section>
 
-        <div class="grid3">
-          <div class="stat"><div class="n">6<small>个月</small></div><div class="t">完整成长周期</div></div>
-          <div class="stat"><div class="n">3<small>张</small></div><div class="t">国家级证书</div></div>
-          <div class="stat"><div class="n">50<small>+</small></div><div class="t">编程作品</div></div>
-        </div>
+<section class="slide" id="thinking"><div class="sbody">
+<h2>编程课上练的思维，<br><em>在学科和生活里怎么用？</em></h2>
 
-        <div class="alert">
-          <div class="hd">为什么建议坚持学下去</div>
-          <p>这 3 节课完成的是<b>入门</b>。真正能被升学认可的能力，需要完整的 6 个月才能搭起来。如果停在这里——<b>刚建立的编程思维会在两个月内退回去，刚点燃的兴趣也会一起断掉</b>。</p>
-        </div>
+<article class="transfer">
+<p class="transfer-skill">01　拆解能力</p>
+<h3>知道先算什么，再算什么</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="拆解能力 · 知道先算什么，再算什么"><img src="assets/transfer-1.webp" alt="拆解能力从编程迁移到数学的对照图，知道先算什么，再算什么" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>做《火箭发射》时，孩子把“让火箭飞起来”拆成倒计时、点火、升空，逐段搭好积木。</p>
+<p><b>用在数学</b>3 盒糖，每盒 5 颗，吃掉 4 颗。先算出一共有 15 颗，再减去 4 颗，剩 11 颗。孩子能说清第一步求的是什么，列式就有了顺序。</p>
+<p class="everyday"><b>用在生活</b>整理书包时，先看明天的课表，再按科目装好课本和练习册，最后核对要带的文具。孩子知道从哪一步开始，就能自己动手准备。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">02　举一反三</p>
+<h3>换了数字，也能找出规律</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="举一反三 · 换了数字，也能找出规律"><img src="assets/transfer-2.webp" alt="举一反三从编程迁移到数学的对照图，换了数字，也能找出规律" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>做《英语卡牌消消乐》时，换一组单词和图片，配对规则依然可以沿用。孩子练习分清哪些内容变了，哪些方法还能用。</p>
+<p><b>用在数学</b>从 2、4、6、8 换到 3、6、9、12，改变的是每次增加的数。方法可以照用，先比较相邻两项，再按相同的差往下推。</p>
+<p class="everyday"><b>用在生活</b>摆餐具时，三个人要三双筷子、三个碗。家里多来两位客人，照着“每人一套”的规则，孩子就知道要再添两套。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">03　检查纠错</p>
+<h3>算错了，知道回头查哪一步</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="检查纠错 · 算错了，知道回头查哪一步"><img src="assets/transfer-3.webp" alt="检查纠错从编程迁移到数学的对照图，算错了，知道回头查哪一步" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>测试《趣味计算器》时，5 加 2 和 5 减 2 都显示 7。用同一组数字换个符号，孩子就能把问题缩小到减号对应的指令。</p>
+<p><b>用在数学</b>36 加 27 写成了 53。回看个位，6 加 7 得 13，十位漏加了进上来的 1。找到漏掉的这一步，就能改成 63。</p>
+<p class="everyday"><b>用在生活</b>买两支各 3 元的铅笔，付了 10 元，找回 3 元。孩子把花掉的 6 元和找回的 3 元加起来，发现少了 1 元，就能请店员一起核对。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">04　专注坚持</p>
+<h3>卡住时，接着上一步往下做</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="专注坚持 · 卡住时，接着上一步往下做"><img src="assets/transfer-4-focus.webp" alt="专注坚持从编程迁移到语文的对照图，卡住时，接着上一步往下做" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>火箭倒计时结束，点火也成功了，却没有升空。保留已经做对的两段，集中检查最后一段，孩子就有了继续尝试的方向。</p>
+<p><b>用在语文</b>读种子生长的短文时，每读完一句就记下一个动作。读到第三句忘了前文，可以顺着“播种、发芽、开花”把过程串起来。</p>
+<p class="everyday"><b>用在生活</b>拼图拼到一半卡住了，先保留拼好的边框，挑一小块同色区域继续拼。把注意力放在眼前几片上，孩子更容易坚持完成整幅图。</p>
+</article>
+<article class="transfer">
+<p class="transfer-skill">05　空间想象</p>
+<h3>看懂方向，也能数清距离</h3>
+<div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="空间想象 · 看懂方向，也能数清距离"><img src="assets/transfer-5.webp" alt="空间想象从编程迁移到数学的对照图，看懂方向，也能数清距离" width="1000" height="524" loading="lazy" decoding="async"></button></figure></div>
+<p><b>编程课上</b>做《足球小将》时，先在脑中想好路线，再让球移动。把预计的落点和实际位置一比，孩子就能判断方向和距离是否合适。</p>
+<p><b>用在数学</b>看方格图时，先找起点，再向右数 3 格、向上数 2 格。把两段移动连起来，就能在图上准确标出终点。</p>
+<p class="everyday"><b>用在生活</b>在公园给家人带路时，孩子先找出地图上的入口和游乐场，再对照眼前的小桥判断转弯方向，把图上的路线变成脚下的路。</p>
+</article>
+<div class="thinking-summary">
+<h3>思维能力，最后会变成智慧</h3>
+<p>孩子不只是会做项目，而是更愿意先读懂问题、分析问题、流程化解决问题，遇到错误能回头检查，换个条件也能尝试新的方法。迁移到语数英和生活中，就是审题更清楚、表达更有条理、解题有思路，遇到难题不会等答案而是自己主动尝试，这就是智慧。</p>
+</div>
+<div class="growth-play thinking-growth"><button type="button" class="growth-btn" data-increment="思维能力+1">点击提高思维能力<span aria-hidden="true"> ＋</span></button><div class="growth-floats" aria-hidden="true"></div></div></div></section>
+<section class="slide" id="chapter-3"><div class="sbody"><h2>学习时间，<em>怎么安排更从容</em></h2><p class="slead">正式课是<strong class="value-detail">一周一次课，一次两课时</strong><br>两个课时可以分开上<br><br>上课时间比较自由，可以<strong class="value-detail">根据孩子的情况灵活安排</strong>。可以选择开课时间，独享“小班制”教学，比如孩子周六下午比较方便，就可以把上课时间安排在周六下午。</p><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="官方学习时间表"><img src="assets/timetable.webp" alt="官方学习时间表" loading="lazy" decoding="async" width="1600" height="865"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="探月科特班课程学习时间表"><img src="assets/schedule.webp" alt="探月科特班课程学习时间表" loading="lazy" decoding="async" width="1650" height="1301"></button></figure></div></div></section>
 
-        <!-- 循环滚动画廊：加图/删图只改下面 .gl-track 里的 button 即可，
-             不用写第二份（脚本会自动克隆出无缝副本），也不用改 JS -->
-        <div class="gallery" data-gallery>
-          <div class="gl-track">
-          <button class="gl-i" type="button" data-cap="学编程，就选北大合作品牌" style="--ar:0.5609">
-            <img src="assets/01-01.webp" alt="学编程，就选北大合作品牌">
-          </button>
-          <button class="gl-i" type="button" data-cap="全国各地 75 家教育单位及学校代表莅临见证" style="--ar:0.5597">
-            <img src="assets/01-02.webp" alt="全国各地 75 家教育单位及学校代表莅临见证">
-          </button>
-          <button class="gl-i" type="button" data-cap="点猫科技人工智能通识课获北大信科院专家团认可" style="--ar:0.5866">
-            <img src="assets/01-03.webp" alt="点猫科技人工智能通识课获北大信科院专家团认可">
-          </button>
-          <button class="gl-i" type="button" data-cap="青少年人工智能编创培养计划 · 学员认证" style="--ar:1.4149">
-            <img src="assets/01-04.webp" alt="青少年人工智能编创培养计划 · 学员认证">
-          </button>
-          <!-- 🟡 待换物料：此图原为「信息学奥赛训练平台（CSP-J/CSP-S/NOIP）」，图形化不适用 -->
-          <button class="gl-i" type="button" data-cap="编程猫赛事训练平台" style="--ar:2.0451">
-            <img src="assets/01-05.webp" alt="编程猫赛事训练平台">
-          </button>
-          <button class="gl-i" type="button" data-cap="点猫科技 × 北京大学 · 三大官方合作" style="--ar:1.321">
-            <img src="assets/01-06.webp" alt="点猫科技 × 北京大学 · 三大官方合作">
-          </button>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="slide" id="chapter-4"><div class="sbody"><h2>科特班 · 英才计划<em>课程详情</em></h2><p class="slead">科特班 · 英才计划课程包含：<br>主修课时 + 赠送辅修课</p><div class="plain"><h3 class="pt">主修：60课时</h3><div class="pb"><strong class="value-detail">44个图形化编程课时</strong> + <strong class="value-detail">6个硬件编程课时</strong> + <strong class="value-detail">10个名师赛考集训课时</strong></div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="探月科特班课程大纲"><img src="assets/syllabus.webp" alt="探月科特班课程大纲" loading="lazy" decoding="async" width="1100" height="4010"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="6个硬件编程作品"><img src="assets/hardware.webp" alt="6个硬件编程作品" loading="lazy" decoding="async" width="960" height="4337"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="探月科特班金牌名师赛考集训课"><img src="assets/03-05.webp" alt="探月科特班金牌名师赛考集训课" loading="lazy" decoding="async" width="749" height="1920"></button></figure></div><div class="plain"><h3 class="pt">赠送辅修课：85节课</h3><div class="pb">① 10节赛考实战辅导课<br>② 38节学科融合拓展课<br>③ 10节哈佛学霸家长养成指南<br>④ 25节课前真人直播<br>⑤ 2节英才计划小灶课直播</div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="哈佛学霸家长指导课"><img src="assets/03-03.webp" alt="哈佛学霸家长指导课" loading="lazy" decoding="async" width="1080" height="1920"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="赛考主题辅导课"><img src="assets/course-exam-topic-current.webp" alt="赛考主题辅导课" width="604" height="1090" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="探月学科融合拓展课"><img src="assets/03-02.webp" alt="探月学科融合拓展课" loading="lazy" decoding="async" width="1180" height="1891"></button></figure></div><div class="plain"><h3 class="pt">配套硬件</h3><div class="pb">一套科特班·英才计划专属配套硬件寄送到家，<strong class="value-key">不需要单独购买</strong>！</div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="探月科特班编程猫硬件课程套装"><img src="assets/kit.webp" alt="探月科特班编程猫硬件课程套装" loading="lazy" decoding="async" width="809" height="742"></button></figure></div></div></section>
 
-    <!-- ===== 02 成长路径 ===== -->
-    <section class="slide">
-      <div class="sbody">
-        <span class="stag">02 · 成长路径</span>
-        <h2>6 个月，<em>孩子会走到哪里</em></h2>
-        <p class="slead">每个阶段都有<b>看得见的成长和能力提升</b>——不是"学完了"，是"做出来了"。</p>
+<section class="slide" id="chapter-5"><div class="sbody"><h2>看看孩子会做什么，<em>价值就更具体</em></h2><p class="slead">作品好看只是开始。更重要的是：孩子用了什么知识，怎样设计规则，<strong class="value-detail">能不能讲清思路，并独立检查和改进</strong>。以下为基础实例，孩子能<strong class="value-key">独立制作软件项目、硬件机器人</strong>。</p><div class="project-carousel"><div class="project-strip story-media" data-pics aria-label="课程作品案例轮播"><figure><button class="pcard" type="button" data-cap="火箭发射"><img src="assets/project-rocket.webp" alt="火箭发射" loading="lazy" decoding="async" width="706" height="853"></button><figcaption><b>火箭发射</b>用 9 块积木，按顺序切换倒计时和火箭造型，模拟从准备到升空的过程。</figcaption></figure><figure><button class="pcard" type="button" data-cap="足球小将"><img src="assets/project-football.webp" alt="足球小将" loading="lazy" decoding="async" width="706" height="840"></button><figcaption><b>足球小将</b>用坐标确定足球的位置，用变量记录变化，观察足球怎样从起点运动到球门。</figcaption></figure><figure><button class="pcard" type="button" data-cap="趣味计算器"><img src="assets/project-calculator.webp" alt="趣味计算器" loading="lazy" decoding="async" width="706" height="850"></button><figcaption><b>趣味计算器</b>把四则运算、角度和条件判断用进计算器，设计选择数字和运算符的规则，再试算检查。</figcaption></figure><figure><button class="pcard" type="button" data-cap="英语卡牌消消乐"><img src="assets/project-words.webp" alt="英语卡牌消消乐" loading="lazy" decoding="async" width="706" height="860"></button><figcaption><b>英语卡牌消消乐</b>用列表和变量记住翻开的卡牌，判断单词和图案能否配对，在游戏中反复使用英语词汇。</figcaption></figure></div><div class="project-controls"><button type="button" data-project-prev aria-label="上一个案例">‹</button><span data-project-count aria-live="polite">1 / 4</span><button type="button" data-project-next aria-label="下一个案例">›</button></div></div><div class="plain"><h3 class="pt">从“会用公式”，走向“知道为什么这样用”</h3><div class="pb">计算器的指针要转到哪个数字，需要考虑角度；要执行哪种运算，需要明确判断规则。孩子在设计、运行和修改中，把数学知识与真实任务连接起来，而不是只记一个答案。</div></div><div class="plain"><h3 class="pt">家长不用懂代码，也能看懂孩子有没有学进去</h3><div class="pb">请孩子演示作品，再问三句话：<b>你想完成什么？最难的地方怎么解决？如果改一个条件，会发生什么？</b><strong class="value-detail">能做出来、能解释、能修改</strong>，比只看画面是否漂亮，更能帮助您了解孩子的掌握情况。<br><br>同时<strong class="value-key">专属老师会定期反馈学习情况</strong>，让家长时刻知道我家孩子学得怎么样了，思维进步了没有，成绩提高了没有等等，直观得看到孩子的成长和进步！</div></div></div></section>
 
-        <!-- 月份口径（2026-09-29 Vincent）：与下方官方海报「学习 2 / 4 / 6 个月」三个累积节点
-             首尾相接 → 三栏写区间「第 1-2 / 3-4 / 5-6 个月」。
-             核心训练 / 数学科学落点全部取自该海报的「会编程 / 助数理 / 提思维」三行。
-             「阶段获得」改用月度计划表的累计编程作品数（第 1-2 个月就要出第一个作品）。 -->
-        <div class="cols">
-          <div class="col hi">
-            <div class="col-h"><span class="cm">第 1-2 个月</span><span class="cn">打地基</span><span class="cd">约 20 课时</span></div>
-            <div class="col-b">
-              <div class="col-i"><div class="ck">核心训练</div><div class="cv">图形化编程、<br>三大基本结构</div></div>
-              <div class="col-i"><div class="ck">阶段获得</div><div class="cv hl">8 个编程作品</div></div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="col-h"><span class="cm">第 3-4 个月</span><span class="cn">搭框架</span><span class="cd">约 20 课时</span></div>
-            <div class="col-b">
-              <div class="col-i"><div class="ck">核心训练</div><div class="cv">克隆、变量、<br>列表等进阶知识</div></div>
-              <div class="col-i"><div class="ck">阶段获得</div><div class="cv hl">24 个编程作品</div></div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="col-h"><span class="cm">第 5-6 个月</span><span class="cn">出成果</span><span class="cd">约 20 课时</span></div>
-            <div class="col-b">
-              <div class="col-i"><div class="ck">核心训练</div><div class="cv">坐标、字符串等<br>积木进阶用法</div></div>
-              <div class="col-i"><div class="ck">阶段获得</div><div class="cv hl">50 个编程作品</div></div>
-            </div>
-          </div>
-        </div>
+<section class="slide" id="chapter-6"><div class="sbody">
+<h2>学习前后，<em>哪些变化看得见？</em></h2>
+<p class="slead">先看一组思维测评，再听听不同家庭怎样描述孩子做作业、解决问题时的变化。</p>
+<div class="score-sheet">
+<p class="case-label">某学员思维能力测评 3个月前后对照</p>
+<div class="score-main"><div>学习前<b>73</b></div><span aria-hidden="true">→</span><div>学习后<b>96</b></div><strong>+23 分</strong></div>
+<table aria-label="五项思维能力得分对照，单位为分"><thead><tr><th>测评维度</th><th>学习前</th><th>学习后</th><th>变化</th></tr></thead>
+<tbody><tr><th scope="row">拆解能力</th><td>57</td><td>100</td><td>+43</td></tr>
+<tr><th scope="row">检查纠错</th><td>70</td><td>89</td><td>+19</td></tr>
+<tr><th scope="row">专注坚持</th><td>67</td><td>90</td><td>+23</td></tr>
+<tr><th scope="row">举一反三</th><td>88</td><td>100</td><td>+12</td></tr>
+<tr><th scope="row">空间想象</th><td>85</td><td>100</td><td>+15</td></tr>
+</tbody></table>
 
-        <!-- 2026-09-29 moon：整图换成官方「探月科特班学习规划」（1920×1541，ar 1.2459 → 压到 1180×947）。
-             图内是「学习 2 / 4 / 6 个月」三个累积节点，四个横向行 = 课程目标 / 会编程 / 助数理 / 提思维 / 冲赛考，
-             正好与上方三栏一一对应（故三栏文案照此重写）。
-             本图近方（ar 1.25），整张约 1 屏，用普通 .pcard；不要套 .longpic（底部 104px 渐隐会挡掉图内容）。
-             ⚠️ 必须套在 [data-pics] 容器里 —— 灯箱的点击逻辑只认 [data-gallery]/[data-pics] 内注册过的
-                卡片，裸放一个 .pcard 点了是没反应的（2026-09-28 实测踩过）。 -->
-        <div class="pic2" data-pics>
-          <button class="pcard" type="button"
-                  data-cap="官方「学习规划」：学习 2 / 4 / 6 个月 —— 会编程从图形化基础 → 克隆变量列表 → 坐标与字符串进阶；助数理从方向速度、坐标 → 图形运动、条件判断 → 集合编码、比例关系；思维护理从分析问题 → 系统思考 → 归纳创造，第 6 个月冲 NCT 等考与白名单赛事">
-            <img src="assets/02-01.webp" alt="探月科特班学习规划：三个阶段在会编程、助数理、提思维、冲赛考四条线上的目标" loading="lazy">
-          </button>
-        </div>
-      </div>
-    </section>
+<div class="story-media report-pair" data-pics><figure><button class="pcard" type="button" data-cap="学习前 · 73 分"><img src="assets/thinking-before.webp?v=73" alt="学习前 · 73 分" width="2360" height="1491" loading="lazy" decoding="async"></button><figcaption><b>学习前 · 73 分</b></figcaption></figure><figure><button class="pcard" type="button" data-cap="学习后 · 96 分"><img src="assets/thinking-after.webp" alt="学习后 · 96 分" width="2351" height="1464" loading="lazy" decoding="async"></button><figcaption><b>学习后 · 96 分</b></figcaption></figure></div>
 
-    <!-- ===== 03 学习收获（原 06，2026-09-27 移到成长路径之后） ===== -->
-    <section class="slide">
-      <div class="sbody">
-        <span class="stag">03 · 学习收获</span>
-        <h2>除了证书，<em>孩子还带走什么</em></h2>
-        <p class="slead">编程是载体，真正被改变的是孩子的思维方式，以及跨学科的基础。</p>
-
-        <div class="plain">
-          <div class="pt">七大核心能力，贯穿 6 个月</div>
-          <div class="tags">
-            <span class="tag">学习力</span><span class="tag">专注力</span><span class="tag">表达力</span>
-            <span class="tag">想象力</span><span class="tag">理解力</span><span class="tag">观察力</span>
-            <span class="tag">创造力</span>
-          </div>
-        </div>
-
-        <div class="plain">
-          <div class="pt">150+ 学科融合知识点</div>
-          <div class="pb">数的大小比较、位置的判断、图形组合、简单统计、故事联想……编程课顺便把学科基础一起练了。</div>
-        </div>
-
-        <div class="grid2">
-          <div class="stat"><div class="n">50<small>+个</small></div><div class="t">项目产出（软件 + 硬件）</div></div>
-          <div class="stat"><div class="n">150<small>+</small></div><div class="t">思维训练</div></div>
-        </div>
-
-        <!-- 2026-09-29 moon：并排双图换成「能让孩子收获什么」+「课程学习效果」官方图。
-             ⚠️ 两个 .pcard 都要留在 [data-pics] 容器里，否则点不开灯箱。 -->
-        <div class="pic2" data-pics>
-          <button class="pcard" type="button" data-cap="探月科特班能让孩子收获什么：44 个软件编程项目 / 6 个智能硬件项目 / 150+ 编程&amp;跨学科知识点 / 11+ 计算思维能力 / 150+ 课中互动思考 / 150+ 课后答题练习">
-            <img src="assets/06-01.webp" alt="探月科特班能让孩子收获什么：项目产出、知识点、计算思维与课堂互动" loading="lazy">
-          </button>
-          <button class="pcard" type="button" data-cap="课程学习效果：金牌教练集训专项辅导冲白名单赛事、逻辑思维明显改善、逐步具备独立解决问题能力、课程覆盖 100% NCT AI-Kitten 一级二级知识点、让孩子更细心、把对游戏的注意力转移到学习、思维与创造力提升">
-            <img src="assets/06-02.webp" alt="编程猫探月科特班课程学习效果：八条能力变化与 NCT 知识点覆盖" loading="lazy">
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 04 课程体系 ===== -->
-    <section class="slide">
-      <div class="sbody">
-        <span class="stag">04 · 课程体系</span>
-        <h2>主修 + 赠送 + 硬件，<em>一条路径配齐</em></h2>
-        <p class="slead">不是零散买课，是一整套为"6 个月出成果"设计的培养体系。</p>
-
-        <div class="grid3">
-          <div class="stat"><div class="n">60<small>课时</small></div><div class="t">主修 · 44 软件 + 6 硬件 + 10 赛考</div></div>
-          <div class="stat"><div class="n">85<small>节</small></div><div class="t">赠送 · 拓展 / 赛考辅导 / 直播 / 家长课</div></div>
-          <div class="stat"><div class="n">1<small>套</small></div><div class="t">专属硬件 · 寄送到家</div></div>
-        </div>
-
-        <div class="plain">
-          <div class="pt">赠送的 85 节课，具体是什么</div>
-          <div class="pb">
-            · 38 节学科融合拓展课<br>
-            · 25 次课前真人直播<br>
-            · 10 节赛考主题辅导课<br>
-            · 10 节哈佛学霸家长课<br>
-            · 2 次小灶直播课
-          </div>
-        </div>
-
-        <div class="plain">
-          <div class="pt">课前 · 课中 · 课后，三段式辅导</div>
-          <div class="pb">
-            <b>课前</b>｜25 次直播，把新知识先讲透<br>
-            <b>课中</b>｜AI 互动实操，边做边学，当天出作品<br>
-            <b>课后</b>｜1v1 视频辅导，小班制，卡住立刻解决<br>
-            <b>练习</b>｜25 次课后作业 · 150+ 道练习题
-          </div>
-        </div>
-
-        <!-- 循环滚动画廊（6 张）：2026-09-29 moon 换物料，
-             删除原 03-07「思维音频故事课」/ 03-08「创意编程思维课」（本 SKU 赠送清单里没有这两项）。
-             每张必须写 style="--ar:图片宽÷高"，否则宽度会不对 -->
-        <div class="gallery" data-gallery>
-          <div class="gl-track">
-          <button class="gl-i" type="button" data-cap="赛考主题辅导课 · 10 节：赛事规划 → NCT 考级 → 赛考重难点 → 单元知识巩固，金牌赛考教练团队打造（原价 ¥699，科特班限时免费）" style="--ar:0.463">
-            <img src="assets/03-01.webp" alt="赛考主题辅导课：课程内容与师资阵容" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="38 节学科融合拓展课：23 节数理应用编程主题课（面积、坐标系、概率…跨学科应用）+ 15 节 STEAM 儿童趣味绘画课" style="--ar:0.624">
-            <img src="assets/03-02.webp" alt="38 节学科融合拓展课：数理应用编程 + STEAM 趣味绘画" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="哈佛学霸家长指导课 · 10 节：进阶课学习规划 / 如何激发学习动机 / 学霸养成方法 / 科学备考 NCT / 期中学情家长会…" style="--ar:0.5625">
-            <img src="assets/03-03.webp" alt="哈佛学霸家长指导课：家长课堂十大主题" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="名师直播小灶课 · 2 次（英才计划专属）：原班金牌讲师亲授、高频考点精细拆解、课上实时互动答疑、课后回放随时复习" style="--ar:0.3531">
-            <img src="assets/03-04.webp" alt="名师直播小灶课：英才计划专属" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="金牌名师赛考集训课：AI 互动课 4 课时 + 名师直播 6 课时 + 全真模拟 2 套 + 重点考题 100 道，对标准 NCT 考纲精准备考" style="--ar:0.3901">
-            <img src="assets/03-05.webp" alt="金牌名师赛考集训课：课程亮点与学员收获" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="赠送全套电子教辅资料 · 探月进阶课教材展示（节选）：单元知识点、源码笔记与实操作品范例" style="--ar:0.251">
-            <img src="assets/03-06.webp" alt="赠送全套电子教辅资料：探月进阶课教材节选" loading="lazy">
-          </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 05 师资力量 ===== -->
-    <section class="slide">
-      <div class="sbody">
-        <span class="stag">05 · 师资力量</span>
-        <h2>2000+ 名教师中，<em>选拔前 5%</em></h2>
-        <p class="slead">与北京大学软件工程国家工程研究中心<b>联合共建教研体系</b>，课程标准和人才培养通道直接对接。</p>
+</div>
+<h3 class="story-title">从放错积木不愿查，到做作业也会检查</h3>
+<dl class="reason-list"><div><dt>刚开始</dt><dd>放错一块积木，孩子不愿意回头检查，有时一晚上都没能解决。</dd></div><div><dt>遇到困难</dt><dd>家长回忆，孩子反复在这里吃亏，才慢慢愿意回去找错。</dd></div><div><dt>后来</dt><dd>家长发现，孩子把检查的习惯用到了学校作业中，写作业也更仔细了。</dd></div></dl>
+<div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="家长谈孩子如何养成检查习惯"><img src="assets/checking-blocks.webp" alt="家长谈孩子如何养成检查习惯" width="703" height="223" loading="lazy" decoding="async"></button></figure></div>
+<h3 class="story-title">学习习惯有哪些变化？</h3>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>主动阅读</strong>　家长原本没想到，孩子现在会自己找书看了。</figcaption>
+  <button class="pcard" type="button" data-cap="家长说孩子现在会主动看书" style="max-width:354px">
+    <img src="assets/parent-feedback-read.webp" alt="家长说孩子现在会主动看书" width="177" height="50" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>写作表达</strong>　起初，孩子不太适应视频讲解。后来，孩子会自己找资料、纠正错误。家长还注意到，孩子写作和说话更有条理了。</figcaption>
+  <button class="pcard" type="button" data-cap="家长谈孩子如何自己查资料、理清表达">
+    <img src="assets/parent-feedback-video.webp" alt="家长谈孩子如何自己查资料、理清表达" width="585" height="274" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>独立思考</strong>　家长发现，孩子现在能独立完成课程了。碰到难题，孩子会先自己想办法，实在解决不了才来求助。</figcaption>
+  <button class="pcard" type="button" data-cap="家长谈孩子独立完成课程的变化">
+    <img src="assets/parent-feedback-independent.webp" alt="家长谈孩子独立完成课程的变化" width="717" height="115" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>考场发挥</strong>　一位学员回忆，那次数学考试题量大，自己没来得及检查，仍然发挥出了平时的水平。</figcaption>
+  <button class="pcard" type="button" data-cap="学员回忆数学考试时的表现" style="max-width:474px">
+    <img src="assets/feedback-math-time.webp" alt="学员回忆数学考试时的表现" width="237" height="64" loading="lazy" decoding="async">
+  </button>
+</figure>
+<h3 class="story-title">语数英成绩，前后有什么变化？</h3>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>三科成绩</strong>　一位家长对比了孩子去年寒假和这次期末的成绩。数学从 <strong>62&nbsp;分升到 80&nbsp;分</strong>，语文从 <strong>82&nbsp;分升到 84&nbsp;分</strong>，英语从 <strong>76&nbsp;分升到 88&nbsp;分</strong>。</figcaption>
+  <button class="pcard" type="button" data-cap="家长记录的寒假和期末语数英成绩" style="max-width:474px">
+    <img src="assets/feedback-scores-three-subjects.webp" alt="家长记录的寒假和期末语数英成绩" width="237" height="96" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>数学</strong>　一位家长说，孩子把检查的习惯带到了数学作业里。开学以来，作业多次拿到“优＋”，期中数学还考了满分。</figcaption>
+  <button class="pcard" type="button" data-cap="家长分享数学作业评价和期中满分的消息" style="max-width:520px">
+    <img src="assets/feedback-math-midterm.webp" alt="家长分享数学作业评价和期中满分的消息" width="277" height="184" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>英语</strong>　另一位家长说，孩子这次英语考了满分，排在全班第一。开家长会时，有三位老师特别表扬了孩子。</figcaption>
+  <button class="pcard" type="button" data-cap="家长分享孩子英语进步和受到表扬的经历" style="max-width:520px">
+    <img src="assets/feedback-english-full-marks.webp" alt="家长分享孩子英语进步和受到表扬的经历" width="367" height="63" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>检查习惯</strong>　一次满分 120 分的数学考试，孩子考了 113 分。家长问最近为什么发挥得不错，孩子说，学编程让自己学会了检查。</figcaption>
+  <button class="pcard" type="button" data-cap="数学考了 113 分，孩子提到学会了检查" style="max-width:520px">
+    <img src="assets/feedback-math-113.webp" alt="数学考了 113 分，孩子提到学会了检查" width="400" height="166" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>期中反馈</strong>　看到期中成绩后，一位家长给老师留言说孩子进步挺大，还特意提到“应该也有这个编程课带来的进步”。</figcaption>
+  <button class="pcard" type="button" data-cap="家长在期中成绩公布后给老师的留言">
+    <img src="assets/feedback-exam-progress.webp" alt="家长在期中成绩公布后给老师的留言" width="859" height="103" loading="lazy" decoding="async">
+  </button>
+</figure>
+<h3 class="story-title">长期学习，怎样走到升学选拔？</h3>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>江苏邳州</strong>　这位学员凭程序设计一等奖、AILD 复赛金牌等经历取得科技特长生自主招生资格，通过学校专业测试后被录取。</figcaption>
+  <button class="pcard" type="button" data-cap="江苏邳州学员从取得报名资格到通过专业测试的经历">
+    <img src="assets/admission-jiangsu-path.webp" alt="江苏邳州学员从取得报名资格到通过专业测试的经历" width="970" height="300" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>广西贵港</strong>　中考成绩离目标高中的录取线还差几分，这位学员凭 NCT Python 二级证书和推荐信申请科技特长生自主招生。通过编程专业测试后，她被覃塘高级中学录取，进入英才班。</figcaption>
+  <button class="pcard" type="button" data-cap="广西贵港学员的申请经历及覃塘高级中学招生方案">
+    <img src="assets/admission-guangxi-path.webp" alt="广西贵港学员的申请经历及覃塘高级中学招生方案" width="900" height="895" loading="lazy" decoding="async">
+  </button>
+</figure>
+<figure class="story-media case-proof" data-pics>
+  <figcaption><strong>北京理工大学</strong>　这位学员从小学开始接触编程，持续学习了 10 年。高中时，信息学竞赛成绩为他入选北京理工大学自动化专业徐特立英才班提供了支持。进入大学后，他又参与了 AI 自动驾驶赛车的研发。</figcaption>
+  <button class="pcard" type="button" data-cap="从小学接触编程到北京理工大学参与自动驾驶赛车研发">
+    <img src="assets/growth-long-term-bit.webp" alt="从小学接触编程到北京理工大学参与自动驾驶赛车研发" width="1000" height="799" loading="lazy" decoding="async">
+  </button>
+</figure>
+<p class="source-note">各校的报名条件、测试和录取规则以当地当年招生简章为准。</p></div></section>
+<section class="slide" id="chapter-7"><div class="sbody"><h2>师资力量</h2><p class="slead">教研团队决定课程怎样设计，辅导老师陪孩子把每一步学扎实。两者配合，让孩子<strong class="value-detail">遇到困难时有人指导</strong>，<strong class="value-detail">让家长了解学习进展</strong>。</p><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="专家教研团队，为课程设计提供支持"><img src="assets/04-01.webp" alt="专家教研团队，为课程设计提供支持" width="1000" height="894" loading="lazy" decoding="async"></button></figure></div><div class="faculty-selection-summary"><h3 class="faculty-selection-title">2000+ 名教师中，<em>选拔前 5%</em></h3>
+        <p class="slead">与北京大学软件工程国家工程研究中心<b>联合共建教研体系</b>；教研团队由<b>哈佛、清华、北大、港大等教育学硕博</b>领衔，课程标准和人才培养通道直接对接。</p>
 
         <div class="grid4">
           <div class="stat"><div class="n">前5%</div><div class="t">教师选拔比例</div></div>
@@ -1117,118 +1165,62 @@ body.has-live.at-live .sbody{padding-bottom:104px}
         </div>
 
         <div class="tagline" style="background:var(--blue-soft);border-radius:14px;padding:15px 17px;font-size:13.5px;color:var(--ink-2);line-height:1.8">
-          每一位授课老师都经过 <b style="color:var(--blue)">2000+ 候选人筛选体系</b>，并通过北大共建的教研培训认证。
+          每一位授课老师都经过 <b style="color:var(--blue)">2000+ 候选人筛选体系</b>，并通过<strong class="value-key">北大共建的教研培训认证</strong>。
         </div>
 
-        <!-- 循环滚动画廊（6 张） -->
-        <div class="gallery" data-gallery>
-          <div class="gl-track">
-          <button class="gl-i" type="button" data-cap="国际信奥赛（IOI）主席 & 北大专家联袂指导" style="--ar:1.1192">
-            <img src="assets/04-01.webp" alt="IOI 主席与北大专家联袂指导" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="编程猫老师获北大官方认证（骨干教师研修班结业）" style="--ar:0.5625">
-            <img src="assets/04-02.webp" alt="编程猫老师获北大官方认证" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="教学服务全流程：开学典礼 → 课前直播 → 课中监测 → 课后反馈 → 阶段测评" style="--ar:0.6745">
-            <img src="assets/04-03.webp" alt="探月科特班教学服务流程" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="赛考服务：金牌名师集训 + 真人直播小灶课" style="--ar:0.7376">
-            <img src="assets/04-04.webp" alt="探月科特班赛考服务" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="多层严苛筛选 · 北大认证高阶师资" style="--ar:0.5231">
-            <img src="assets/04-05.webp" alt="北大认证高阶师资" loading="lazy">
-          </button>
-          <!-- 2026-09-29 moon 换物料：原 04-06「学编程不费妈」/ 03-10「1+1 模式」本 SKU 未采用 -->
-          </div>
-        </div>
-      </div>
-    </section>
+        </div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="专项培训与教研支持，落实到日常教学"><img src="assets/04-02.webp" alt="专项培训与教研支持，落实到日常教学" width="700" height="1244" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="全名师阵容"><img src="assets/faculty-lineup-current.webp" alt="全名师阵容" width="750" height="3746" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="专业老师全程保驾护航"><img src="assets/faculty-service-current.webp" alt="专业老师全程保驾护航" width="981" height="679" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="编程猫五轮严选教学老师"><img src="assets/faculty-selection-current.webp" alt="编程猫五轮严选教学老师" width="2405" height="1598" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="从开学到阶段测评，辅导贯穿学习过程"><img src="assets/04-03.webp" alt="从开学到阶段测评，辅导贯穿学习过程" width="700" height="1038" loading="lazy" decoding="async"></button></figure></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="真人老师在线伴学系统"><img src="assets/faculty-companion-current.webp" alt="真人老师在线伴学系统" width="1242" height="4033" loading="lazy" decoding="async"></button></figure></div><video id="teachingServiceVideo" class="course-system-video" controls playsinline webkit-playsinline preload="metadata" width="1280" height="720" aria-label="编程猫教学服务视频"><source src="assets/codemao-teaching-service.mp4" type="video/mp4">您的浏览器暂不支持视频播放。</video></div></section>
 
-    <!-- ===== 06 赛考规划 ===== -->
-    <!-- 2026-09-29 Vincent：「第六页应该和 Python 一样，是证书，不是专注力」
-         → 本页口径改回**证书主线**，与 Python 版 06 页同构（stag / h2 / slead / grid3 / tl / plain / 画廊）。
-         月份取自 05-01「学习半年冲刺全国性赛考证书」图上印的**学习时长**：
-           3 个月 → NCT 一级 ｜ 4 个月 → 编程猫人工智能编创证书 ｜ 6 个月 → NCT 二级 + 白名单
-         （原「专注力 / 想象力 / 表达力」能力线整段弃用；那套话术仍在 03 页 tag 里，不动。）
-         图形化口径：只讲「白名单赛事 + NCT 等考」，不出现信奥 / CSP。 -->
-    <section class="slide">
-      <div class="sbody">
-        <span class="stag">06 · 赛考规划</span>
-        <h2>三张国家级证书，<em>什么时候拿到</em></h2>
+<section class="slide" id="chapter-8"><div class="sbody"><h2>赛考有人规划，<em>备考有人陪练</em></h2><p class="slead">从什么时候准备、练哪些内容，到报名与考前模拟，不让家庭只拿到一个目标，却不知道下一步怎么做。<strong class="value-key">不让家长麻烦，就能让孩子拿到结果</strong>。</p><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="名师集训与专项辅导，围绕目标准备"><img src="assets/04-04.webp" alt="名师集训与专项辅导，围绕目标准备" width="700" height="949" loading="lazy" decoding="async"></button><figcaption><b>名师集训与专项辅导，围绕目标准备</b>主修含<strong class="value-detail">10课时名师赛考集训</strong>，配套<strong class="value-detail">2节真人直播小灶</strong>，帮助梳理知识、发现薄弱点。</figcaption></figure></div><div class="plain"><h3 class="pt">把赛考准备拆成家长看得懂的步骤</h3><div class="pb"><b>先规划</b>｜结合孩子学习进度与当期赛考安排，了解等级、赛项和报名条件。<br><b>再练习</b>｜课中答题、课后专项训练与考点资料配合，围绕薄弱点巩固。<br><b>做模拟</b>｜配套2套NCT等考模拟卷，熟悉题型与考场节奏，复盘错题。<br><b>有协助</b>｜提供报名指引、设备调试、成绩查询与证书相关服务。</div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="编程练思维，赛考练综合运用"><img src="assets/05-02.webp" alt="编程练思维，赛考练综合运用" loading="lazy" decoding="async" width="1180" height="1538"></button><figcaption><b>编程练思维，赛考练综合运用</b>分析问题、设计算法、编写程序、调试测试，再通过考点精讲、赛场模拟和专项练习检验掌握情况。</figcaption></figure></div></div></section>
+
+<section class="slide" id="chapter-9"><div class="sbody"><h2>三张国家级证书，<em>什么时候拿到</em></h2>
         <p class="slead">每一步都有明确的时间点，不是为了拿证而拿证，是能力的阶段性验证。</p>
 
         <div class="grid3">
-          <div class="stat"><div class="n">96%</div><div class="t">NCT 等考通过率</div></div>
-          <div class="stat"><div class="n">95%</div><div class="t">白名单赛事获奖率</div></div>
-          <div class="stat"><div class="n">3张</div><div class="t">国家级证书</div></div>
+          <div class="stat"><div class="n">96%</div><div class="t">NCT 通过率</div></div>
+          <div class="stat"><div class="n">95%</div><div class="t">白名单省赛获奖率</div></div>
+          <div class="stat"><div class="n">99%</div><div class="t">白名单国赛获奖率</div></div>
         </div>
 
         <div class="tl">
           <div class="tl-i now">
             <div class="tm">第 3 个月</div>
-            <div class="tt">NCT 一级证书</div>
+            <div class="tt">NCT 图形化一级证书</div>
             <div class="td">编程能力第一次被权威认证，孩子拿到第一张"凭证"。</div>
           </div>
           <div class="tl-i">
-            <div class="tm">第 4 个月</div>
-            <div class="tt">编程猫人工智能编创证书</div>
-            <div class="td">从"会做"到"会创"—— 独立完成完整项目的能力被认证。</div>
+            <div class="tm">第 6 个月</div>
+            <div class="tt">NCT 图形化二级证书</div>
+            <div class="td">能力跃迁完成，具备独立做完整项目的能力。</div>
           </div>
           <div class="tl-i">
-            <div class="tm">第 6 个月</div>
-            <div class="tt">NCT 二级 + 白名单赛事证书</div>
-            <div class="td">冲刺教育部白名单赛事，拿到可放进升学档案的国家级证书。</div>
+            <div class="tm">第 6–8 个月</div>
+            <div class="tt">教育部白名单赛事证书</div>
+            <div class="td">冲刺白名单赛事，拿到可放进升学档案的国家级证书。</div>
           </div>
         </div>
 
-        <div class="plain">
-          <div class="pt">这些证书意味着什么</div>
-          <div class="pb">在多地可认定<b>科技特长生</b>；白名单赛事证书 → 属于教育部认可名单，可作为综合素质评价材料。</div>
-        </div>
+        <div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="学习半年冲3张国家级证书"><img src="assets/05-01.webp" alt="学习半年冲3张国家级证书" loading="lazy" decoding="async" width="1180" height="839"></button></figure></div><div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="NCT证书：对应一级、二级阶段目标"><img src="assets/certificate-nct-sample.webp" alt="NCT证书：对应一级、二级阶段目标" loading="lazy" decoding="async" width="1800" height="1336"></button><figcaption><b>NCT证书：对应一级、二级阶段目标</b><strong class="value-detail">通过等级考级后取得证书</strong></figcaption></figure></div><div class="certificate-grid"><div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="全国青少年劳动技能与智能设计大赛"><img src="assets/certificate-aild.webp" alt="全国青少年劳动技能与智能设计大赛" loading="lazy" decoding="async" width="839" height="1206"></button><figcaption><b>全国青少年劳动技能与智能设计大赛</b></figcaption></figure></div><div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="全球发明大会中国区"><img src="assets/certificate-icc.webp" alt="全球发明大会中国区" loading="lazy" decoding="async" width="1280" height="1810"></button><figcaption><b>全球发明大会中国区</b></figcaption></figure></div><div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="世界机器人大赛相关赛项"><img src="assets/certificate-wrc.webp" alt="世界机器人大赛相关赛项" loading="lazy" decoding="async" width="900" height="1213"></button><figcaption><b>世界机器人大赛相关赛项</b></figcaption></figure></div><div class="story-media " data-pics><figure><button class="pcard" type="button" data-cap="北部湾人工智能教育大赛"><img src="assets/certificate-guangxi.webp" alt="北部湾人工智能教育大赛" loading="lazy" decoding="async" width="1201" height="871"></button><figcaption><b>北部湾人工智能教育大赛</b></figcaption></figure></div></div><div class="plain"><h3 class="pt">教育部白名单赛事</h3><div class="pb">编程猫统一组织赛考辅导，冲刺科技特长生证明，<strong class="value-key">不额外收取比赛培训费用</strong>。具体参赛时间和获证结果以主办方公布为准。</div></div><div class="story-media" data-pics><figure><button class="pcard" type="button" data-cap="六个月学习与赛考规划"><img src="assets/05-03.webp" alt="六个月学习与赛考规划" loading="lazy" decoding="async" width="1180" height="1291"></button></figure></div><div class="growth-play"><button type="button" class="growth-btn" data-increment="国家级证书+1本">拿证升学<span aria-hidden="true"> ＋</span></button><div class="growth-floats" aria-hidden="true"></div></div></div></section>
 
-        <!-- 循环滚动画廊（3 张）：2026-09-29 moon 整套换物料。
-             05-01 学习半年冲刺全国性赛考证书  1600×1138 → 1180×839   ar 1.4064
-             05-02 赛考金牌选手如何养成        1473×1920 → 1180×1538  ar 0.7672
-             05-03 探月科特班月度赛考计划表    2000×2188 → 1180×1291  ar 0.9140
-             （原 rocket 的 05-01~05-07 共 7 张已全部替换，文件仍在 assets 里但页面 0 引用） -->
-        <div class="gallery" data-gallery>
-          <div class="gl-track">
-          <button class="gl-i" type="button" data-cap="学习半年冲刺全国性赛考证书：NCT 一级 → 编程猫青少年人工智能编创证书 → NCT 二级 + 白名单证书，领跑科技特长生赛道" style="--ar:1.4064">
-            <img src="assets/05-01.webp" alt="学习半年冲刺全国性赛考证书：阶梯与学习时长" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="赛考金牌选手如何养成：编程创作（分析问题 / 设计算法 / 编写程序 / 调试测试）× 赛考备战（考点精选 / 赛事规划 / 赛场模拟 / 专项练习）" style="--ar:0.7672">
-            <img src="assets/05-02.webp" alt="赛考金牌选手如何养成：编程创作 + 赛考备战双线" loading="lazy">
-          </button>
-          <button class="gl-i" type="button" data-cap="图形化进阶科特班月度计划：第 1-6 个月逐月学习目标、学科拓展与考级竞赛考点 —— 含 NCT 备考课与白名单赛事集训安排" style="--ar:0.914">
-            <img src="assets/05-03.webp" alt="图形化进阶科特班月度计划：学习目标、知识点与考级安排" loading="lazy">
-          </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 07 品牌实力（深色） ===== -->
-    <section class="slide dark">
+<section class="slide dark" id="chapter-10">
       <div class="sbody">
-        <span class="stag">07 · 品牌实力</span>
+        <span class="stag">10 · 品牌实力</span>
         <h2>谁在支撑这条路</h2>
         <p class="slead">11 年教研积累、北大联合培养体系、可查证的赛事成果。</p>
 
         <!-- 机构背书 logo 条（放在标题区正下方）-->
         <div class="orgs">
-          <img src="assets/logo-orgs.webp" alt="编程猫 · 北京大学 · 联合国教科文组织 · 国际信息学奥林匹克竞赛" loading="lazy">
+          <img src="assets/logo-orgs.webp" alt="编程猫 · 北京大学 · 联合国教科文组织 · 国际信息学奥林匹克竞赛" loading="lazy" width="1600" height="315">
         </div>
 
         <!-- 部级精品课荣誉卡 -->
         <div class="award">
           <div class="aw-t">教育部认定</div>
           <div class="aw-h">课程获评教育部<b>"部级精品课"</b></div>
-          <div class="aw-d">编程猫研制课程《让 Flappy Bird 自己飞》入选教育部 2023 年"基础教育精品课"（实验教学类）"部级精品课"名单。</div>
         </div>
 
         <div class="plain pku-card">
-          <div class="pt">2026 年 3 月起 · 进入北京大学人才培养体系</div>
-          <div class="pb">与北京大学软件工程国家工程研究中心联合共建，课程体系、教研标准与人才培养通道直接对接。</div>
+          <div class="pt">进入北京大学人才培养体系</div>
+          <div class="pb"><strong class="value-key">点猫科技与北京大学共建人工智能联合实验室</strong>，课程体系、教研标准与人才培养通道直接对接。</div>
         </div>
 
         <div class="dgrid">
@@ -1242,65 +1234,161 @@ body.has-live.at-live .sbody{padding-bottom:104px}
 
         <div class="hcap"><span>信奥赛道实绩</span></div>
         <div class="hgrid">
-          <div><div class="n">58<small style="font-size:12px">枚</small></div><div class="t">行业第一</div></div>
-          <div><div class="n">277<small style="font-size:12px">分</small></div><div class="t">CSP-J 最高分（线 90）</div></div>
+          <div><div class="n">60<small style="font-size:12px">枚</small></div><div class="t">行业第一</div></div>
+          <div><div class="n">277<small style="font-size:12px">分</small></div><div class="t">CSP-J 一等奖平均分（线 90）</div></div>
           <div><div class="n">16<small style="font-size:12px">名</small></div><div class="t">保送清北 / 新国立</div></div>
         </div>
 
-        <div style="height:16px"></div>
-        <!-- 循环滚动画廊（13 张品牌物料）-->
+        <div style="height:6px"></div>
+        <!-- 循环滚动画廊（45 张品牌物料）-->
         <div class="gallery" data-gallery>
-          <div class="gl-track">
+          <div class="gl-track" style="--gallery-duration:132s">
           <button class="gl-i" type="button" data-cap="累计用户数 4300 万 · 中国少儿编程教育品牌第一" style="--ar:0.5922">
-            <img src="assets/07-01.webp" alt="编程猫累计用户数 4300 万" loading="lazy">
+            <img src="assets/07-01.webp" alt="编程猫累计用户数 4300 万" loading="lazy" width="700" height="1182">
           </button>
           <button class="gl-i" type="button" data-cap="中国少儿编程在线教育开创者（沙利文市场地位声明）" style="--ar:0.6">
-            <img src="assets/07-02.webp" alt="中国少儿编程在线教育开创者" loading="lazy">
+            <img src="assets/07-02.webp" alt="中国少儿编程在线教育开创者" loading="lazy" width="700" height="1167">
           </button>
           <button class="gl-i" type="button" data-cap="家长首选的少儿编程教育品牌（CIC 灼识市场地位确认）" style="--ar:0.7068">
-            <img src="assets/07-03.webp" alt="家长首选的少儿编程教育品牌" loading="lazy">
+            <img src="assets/07-03.webp" alt="家长首选的少儿编程教育品牌" loading="lazy" width="700" height="990">
           </button>
           <button class="gl-i" type="button" data-cap="国际信奥赛（IOI）主席 & 北大专家联袂指导" style="--ar:1.1192">
-            <img src="assets/07-04.webp" alt="IOI 主席与北大专家联袂指导" loading="lazy">
+            <img src="assets/07-04.webp" alt="IOI 主席与北大专家联袂指导" loading="lazy" width="1000" height="894">
           </button>
           <button class="gl-i" type="button" data-cap="信息学奥赛教学研修分享会 · 全体教师结业持证" style="--ar:1.5">
-            <img src="assets/07-05.webp" alt="信息学奥赛教学研修分享会" loading="lazy">
+            <img src="assets/07-05.webp" alt="信息学奥赛教学研修分享会" loading="lazy" width="1000" height="667">
           </button>
           <button class="gl-i" type="button" data-cap="编程猫荣获六大权威认证" style="--ar:0.5614">
-            <img src="assets/07-06.webp" alt="编程猫六大权威认证" loading="lazy">
+            <img src="assets/07-06.webp" alt="编程猫六大权威认证" loading="lazy" width="645" height="1149">
           </button>
           <button class="gl-i" type="button" data-cap="编程猫 × UNESCO 十年战略合作续约（合作周期达 16 年）" style="--ar:0.5625">
-            <img src="assets/07-07.webp" alt="编程猫与联合国教科文组织续约" loading="lazy">
+            <img src="assets/07-07.webp" alt="编程猫与联合国教科文组织续约" loading="lazy" width="700" height="1244">
           </button>
           <button class="gl-i" type="button" data-cap="教育部教育技术与资源发展中心 · 战略合作签约" style="--ar:1.6495">
-            <img src="assets/07-08.webp" alt="教育部战略合作签约仪式" loading="lazy">
+            <img src="assets/07-08.webp" alt="教育部战略合作签约仪式" loading="lazy" width="1000" height="606">
           </button>
           <button class="gl-i" type="button" data-cap="中国计算机学会（CCF）金质合作伙伴" style="--ar:0.7068">
-            <img src="assets/07-09.webp" alt="中国计算机学会合作伙伴证书" loading="lazy">
+            <img src="assets/07-09.webp" alt="中国计算机学会合作伙伴证书" loading="lazy" width="700" height="990">
           </button>
           <button class="gl-i" type="button" data-cap="NCT 等考累计冲考 81 万人 · 通过人数行业第一" style="--ar:0.5625">
-            <img src="assets/07-10.webp" alt="NCT 等考成绩单" loading="lazy">
+            <img src="assets/07-10.webp" alt="NCT 等考成绩单" loading="lazy" width="700" height="1244">
           </button>
           <button class="gl-i" type="button" data-cap="白名单赛事累计 11 万人获奖 / 晋级" style="--ar:0.562">
-            <img src="assets/07-11.webp" alt="白名单赛事成绩单" loading="lazy">
+            <img src="assets/07-11.webp" alt="白名单赛事成绩单" loading="lazy" width="700" height="1246">
           </button>
-          <button class="gl-i" type="button" data-cap="课程获评教育部"部级精品课"" style="--ar:0.6">
-            <img src="assets/07-12.webp" alt="编程猫好课获评部级精品课" loading="lazy">
+          <button class="gl-i" type="button" data-cap="课程获评教育部&quot;部级精品课&quot;" style="--ar:0.6">
+            <img src="assets/07-12.webp" alt="编程猫好课获评部级精品课" loading="lazy" width="700" height="1167">
           </button>
           <button class="gl-i" type="button" data-cap="全面助力 70,000+ 所中小学校开展人工智能编程教育" style="--ar:0.6">
-            <img src="assets/07-13.webp" alt="编程猫助力 7 万所学校" loading="lazy">
+            <img src="assets/07-13.webp" alt="编程猫助力 7 万所学校" loading="lazy" width="700" height="1167">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫软件使用与赛事支持" style="--ar:0.7072">
+            <img src="assets/brand-5058.webp" alt="编程猫软件使用与赛事支持" loading="lazy" width="1000" height="1414">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫软件使用与赛事支持" style="--ar:0.6002">
+            <img src="assets/brand-5057.webp" alt="编程猫软件使用与赛事支持" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="NOI-历年累计" style="--ar:0.5624">
+            <img src="assets/brand-5061.webp" alt="NOI-历年累计" loading="lazy" width="1000" height="1778">
+          </button>
+          <button class="gl-i" type="button" data-cap="NOI-2026（含海外）" style="--ar:0.5631">
+            <img src="assets/brand-5060.webp" alt="NOI-2026（含海外）" loading="lazy" width="1000" height="1776">
+          </button>
+          <button class="gl-i" type="button" data-cap="NOI-2026" style="--ar:0.5615">
+            <img src="assets/brand-5059.webp" alt="NOI-2026" loading="lazy" width="1000" height="1781">
+          </button>
+          <button class="gl-i" type="button" data-cap="行业开创者-排行榜" style="--ar:0.5999">
+            <img src="assets/brand-5111.webp" alt="行业开创者-排行榜" loading="lazy" width="1000" height="1667">
+          </button>
+          <button class="gl-i" type="button" data-cap="连续2年获评独角兽企业" style="--ar:0.5624">
+            <img src="assets/brand-5071.webp" alt="连续2年获评独角兽企业" loading="lazy" width="1000" height="1778">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫用户规模" style="--ar:0.7067">
+            <img src="assets/brand-5067.webp" alt="编程猫用户规模" loading="lazy" width="1000" height="1415">
+          </button>
+          <button class="gl-i" type="button" data-cap="知识产权" style="--ar:0.6002">
+            <img src="assets/brand-5077.webp" alt="知识产权" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫教材实力" style="--ar:0.6002">
+            <img src="assets/brand-5076.webp" alt="编程猫教材实力" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫教材实力" style="--ar:0.5992">
+            <img src="assets/brand-5075.webp" alt="编程猫教材实力" loading="lazy" width="1000" height="1669">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫教材实力" style="--ar:0.6002">
+            <img src="assets/brand-5074.webp" alt="编程猫教材实力" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫教材实力" style="--ar:0.5992">
+            <img src="assets/brand-5073.webp" alt="编程猫教材实力" loading="lazy" width="1000" height="1669">
+          </button>
+          <button class="gl-i" type="button" data-cap="北大赋能型教师" style="--ar:0.5401">
+            <img src="assets/brand-5187.webp" alt="北大赋能型教师" loading="lazy" width="599" height="1109">
+          </button>
+          <button class="gl-i" type="button" data-cap="北大研修" style="--ar:0.5624">
+            <img src="assets/brand-5079.webp" alt="北大研修" loading="lazy" width="1000" height="1778">
+          </button>
+          <button class="gl-i" type="button" data-cap="融资规模" style="--ar:0.6002">
+            <img src="assets/brand-5083.webp" alt="融资规模" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="办学许可" style="--ar:1.4144">
+            <img src="assets/brand-5082.webp" alt="办学许可" loading="lazy" width="1000" height="707">
+          </button>
+          <button class="gl-i" type="button" data-cap="公司实力" style="--ar:0.5612">
+            <img src="assets/brand-5081.webp" alt="公司实力" loading="lazy" width="1000" height="1782">
+          </button>
+          <button class="gl-i" type="button" data-cap="公司地址" style="--ar:0.5624">
+            <img src="assets/brand-5080.webp" alt="公司地址" loading="lazy" width="1000" height="1778">
+          </button>
+          <button class="gl-i" type="button" data-cap="点猫科技（编程猫）与宇树科技达成战略合作" style="--ar:0.5617">
+            <img src="assets/brand-6088.webp" alt="点猫科技（编程猫）与宇树科技达成战略合作" loading="lazy" width="637" height="1134">
+          </button>
+          <button class="gl-i" type="button" data-cap="编程猫六大官方合作伙伴" style="--ar:0.5609">
+            <img src="assets/brand-5209.webp" alt="编程猫六大官方合作伙伴" loading="lazy" width="1000" height="1783">
+          </button>
+          <button class="gl-i" type="button" data-cap="国际信奥赛（IOI）" style="--ar:0.5999">
+            <img src="assets/brand-5088.webp" alt="国际信奥赛（IOI）" loading="lazy" width="1000" height="1667">
+          </button>
+          <button class="gl-i" type="button" data-cap="北京大学联合教研合作" style="--ar:1.3210">
+            <img src="assets/brand-5087.webp" alt="北京大学联合教研合作" loading="lazy" width="1000" height="757">
+          </button>
+          <button class="gl-i" type="button" data-cap="学编程-就选北大合作品牌" style="--ar:0.5615">
+            <img src="assets/brand-5119.webp" alt="学编程-就选北大合作品牌" loading="lazy" width="1000" height="1781">
+          </button>
+          <button class="gl-i" type="button" data-cap="中国人工智能学会（CAAI）" style="--ar:1.5015">
+            <img src="assets/brand-5084.webp" alt="中国人工智能学会（CAAI）" loading="lazy" width="1000" height="666">
+          </button>
+          <button class="gl-i" type="button" data-cap="年度科技创新影响力教育品牌" style="--ar:1.5038">
+            <img src="assets/brand-5097.webp" alt="年度科技创新影响力教育品牌" loading="lazy" width="1000" height="665">
+          </button>
+          <button class="gl-i" type="button" data-cap="IDC中国未来企业大奖" style="--ar:1.4993">
+            <img src="assets/brand-5092.webp" alt="IDC中国未来企业大奖" loading="lazy" width="1000" height="667">
+          </button>
+          <button class="gl-i" type="button" data-cap="年度AI教育影响力品牌" style="--ar:0.6002">
+            <img src="assets/brand-5096.webp" alt="年度AI教育影响力品牌" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="年度AI人工智能影响力教育品牌" style="--ar:1.4993">
+            <img src="assets/brand-5095.webp" alt="年度AI人工智能影响力教育品牌" loading="lazy" width="1000" height="667">
+          </button>
+          <button class="gl-i" type="button" data-cap="IDC中国未来企业大奖" style="--ar:0.6002">
+            <img src="assets/brand-5091.webp" alt="IDC中国未来企业大奖" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="全球第一" style="--ar:0.6002">
+            <img src="assets/brand-5094.webp" alt="全球第一" loading="lazy" width="1000" height="1666">
+          </button>
+          <button class="gl-i" type="button" data-cap="人工智能最高荣誉" style="--ar:0.7502">
+            <img src="assets/brand-5093.webp" alt="人工智能最高荣誉" loading="lazy" width="1000" height="1333">
           </button>
           </div>
         </div>
+        <video id="courseSystemVideo" class="course-system-video" controls playsinline webkit-playsinline preload="metadata" width="1920" height="1080" aria-label="编程猫课程体系整体介绍"><source src="assets/codemao-course-system.mp4" type="video/mp4">您的浏览器暂不支持视频播放。</video>
       </div>
     </section>
 
-    <!-- ===== 08 报名福利（默认会被脚本移除，链接带 ?price=1 才出现） ===== -->
-    <section class="slide" id="slideQuote">
+<section class="slide" id="slideQuote">
       <div class="sbody">
-        <span class="stag">08 · 直播间专享</span>
-        <h2><span class="qn">今晚 19:00</span><em>直播间开抢名额</em></h2>
-        <p class="slead">开播即开放报名 —— 本期仅招 <b>30&nbsp;人</b>，先到先得，报满即止。</p>
+        <span class="stag">11 · 购课权益</span>
+        <h2><span class="qn">今晚 19:00</span><em>官方直播间开抢名额</em></h2>
+        <p class="slead">开播即开放报名入学 —— 仅招<b>30人</b></p>
 
         <!-- ② 直播间专享：与下面「报名即得」的常规权益明确分开，回答"我为什么要进直播间"
              ★ 抽奖一律写「下单即获得参与资格」，不写中奖概率 / 不写某个时点更容易中（合规 + 促早）。 -->
@@ -1316,7 +1404,7 @@ body.has-live.at-live .sbody{padding-bottom:104px}
           </div>
           <div class="qex-i">
             <div class="qex-ico">叁</div>
-            <div class="qex-tx"><b>800 元超级补贴</b></div>
+            <div class="qex-tx"><b>800元奖学金</b></div>
           </div>
           <div class="qex-foot">以上三项<b>仅限直播间下单</b> · 奖品与名额以现场公布为准</div>
         </div>
@@ -1327,7 +1415,30 @@ body.has-live.at-live .sbody{padding-bottom:104px}
              位置＝直播间专享之后、价格之前：家长刚看完"进直播间才有这三项"，
              先给资金监管 + 退费这两重保障，再看价格。
              ⚠️ 折叠内容仍是页面原生卡片，无 .pcard → 不加 data-pics。 -->
-        <div class="qfold" id="qFold">
+
+
+        <!-- ③ 价格：位置后移，且改称「直播间专享价」—— 价格本身成为去直播间的理由 -->
+        <div class="qhero">
+          <span class="qtag">直播间专享价</span>
+          <span class="qcpwrap"><img class="qcp" src="assets/q-coupon.webp" alt="800元优惠券" loading="lazy" width="1440" height="690"><i class="qcshine" aria-hidden="true"></i></span>
+          <div class="qline">
+            <span class="qold">原价 <s>¥4080</s></span>
+            <span class="qcut">奖学金抵扣800元</span>
+          </div>
+          <div class="qfinal"><small>¥</small>3280</div>
+          <div class="qsub">6 个月完整周期 · 主修 60 课时 + 赠送 85 节，报名即得</div>
+          <div class="qbadges">
+            <div class="qbadge">每班仅招 30 人<i>招满即关班</i></div>
+            <div class="qbadge">前 8 课时试学<i>退费细则见购课保障</i></div>
+          </div>
+          <!-- 2026-09-29 22:30 Vincent：「这一页放在这个下面」→ 原「本期超级补贴」卡里的明细挪到这里 -->
+          <ul class="qul qhl">
+            <li>6 个月完整周期，主修 <b>60 课时</b>（44 软件 + 6 硬件 + 10 赛考），价值 4080 元</li>
+            <li>随课赠送 <b>85 节</b>配套课：25 节课前真人直播（价值 899 元）+ 10 节赛考主题辅导（价值 1399 元）+ 2 节小灶直播 + 38 节学科融合拓展 + 10 节哈佛学霸家长指导</li>
+            <li>专属 STEM 硬件套装 <b>1 套</b>（价值 399 元），寄送到家</li>
+          </ul>
+        </div>
+<div class="qfold" id="qFold">
 
           <!-- ① 资金监管（09-29 新增；22:23 Vincent 要求与「本期超级补贴」对换位置 → 现在排第一张）。
                口径：编程猫已接入教育部资金监管账户，依据教育部等六部门《关于加强校外培训机构
@@ -1341,7 +1452,7 @@ body.has-live.at-live .sbody{padding-bottom:104px}
             </div>
             <ul class="qul">
               <li>编程猫已接入教育部资金监管账户，严格响应教育部等六部门《关于加强校外培训机构预收费监管工作的通知》。</li>
-              <li>学费不直接划入机构账户，由监管账户<b>按学习进度划扣</b>，从制度上防范“退费难”“卷钱跑路”。</li>
+              <li>学费不直接划入机构账户，由<strong class="value-key">教育部监管账户划扣</strong>，<strong class="value-detail">从制度上保障了资金安全</strong></li>
             </ul>
             <div class="qg-badges"><span>合规办学</span><span>安心选课</span><span>全力保障学员权益</span></div>
           </div>
@@ -1353,7 +1464,6 @@ body.has-live.at-live .sbody{padding-bottom:104px}
               <li><b>解锁第 9 课时起</b>：试学期结束，按已解锁课时数扣除课时费。<br>
                   单节课时费 =（实际支付金额 − 硬件套装价格）÷ 总课时数。</li>
               <li>硬件套装已寄出且已拆封：需同步扣除硬件套装费用；未拆塑封可联系班主任自行寄回（邮费自理），寄回后不扣相应费用。</li>
-              <li>实际退费金额 = 实际支付金额 − 单节课时费 × 已解锁课时数量 − 硬件套装费用（如有）− 扣除项目（含但不限于发票税款等），详情见正式合同。</li>
             </ul>
           </div>
 
@@ -1363,108 +1473,76 @@ body.has-live.at-live .sbody{padding-bottom:104px}
 
         </div>
 
-        <!-- ③ 价格：位置后移，且改称「直播间专享价」—— 价格本身成为去直播间的理由 -->
-        <div class="qhero">
-          <span class="qtag">直播间专享价</span>
-          <span class="qcpwrap">
-            <img class="qcp" src="assets/q-coupon.webp" alt="800 元超级补贴优惠券" loading="lazy">
-            <i class="qcshine" aria-hidden="true"></i>
-          </span>
-          <div class="qline">
-            <span class="qold">原价 <s>¥4080</s></span>
-            <span class="qcut">立减 800 元</span>
-          </div>
-          <div class="qfinal"><small>¥</small>3280</div>
-          <div class="qsub">6 个月完整周期 · 主修 60 课时 + 赠送 85 节，报名即得</div>
-          <div class="qbadges">
-            <div class="qbadge">每班仅招 30 人<i>招满即关班</i></div>
-            <div class="qbadge">前 8 课时试学<i>不满意全额退</i></div>
-          </div>
-          <!-- 2026-09-29 22:30 Vincent：「这一页放在这个下面」→ 原「本期超级补贴」卡里的明细挪到这里 -->
-          <ul class="qul qhl">
-            <li>6 个月完整周期，主修 <b>60 课时</b>（44 软件 + 6 硬件 + 10 赛考）</li>
-            <li>随课赠送 <b>85 节</b>配套课：38 节学科融合拓展 + 25 次课前真人直播 + 10 节赛考主题辅导 + 10 节哈佛学霸家长课 + 2 次小灶直播</li>
-            <li>专属硬件套装 <b>1 套</b>，包邮到家</li>
-          </ul>
-        </div>
-
         <!-- ④ 常规权益：标题从「仅限前 30 名」改成「报名即得」——
              稀缺感交给上面的直播间区块，这里是"报名就一定有的"，语义不再打架 -->
-        <div class="qcap">报名即得 · <em>10 大福利</em></div>
+        <div class="qcap">直播间前 30 名 · <em>10 大福利</em></div>
         <div class="gallery qgal" data-gallery>
           <div class="gl-track">
-            <button class="gl-i" type="button" data-cap="福利一 · NCT 等考真题模拟卷 2 套（编程等考核心考点掌中宝）" style="--ar:0.9366"><img src="assets/q-f1.webp" alt="福利一 2套NCT等考模拟卷" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利二 · 立减优惠券 800 元（报名直接抵扣）" style="--ar:0.9366"><img src="assets/q-f2.webp" alt="福利二 立减优惠券800元" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利三 · 38 节学科融合拓展课（巩固拓展）" style="--ar:0.9366"><img src="assets/q-f3.webp" alt="福利三 38节学科融合拓展课" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利四 · 25 次课前真人直播（趣味科普 &amp; 互动答疑）" style="--ar:0.9366"><img src="assets/q-f4.webp" alt="福利四 25次课前真人直播" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利五 · 10 节赛考主题辅导课（赛考重难点串讲）" style="--ar:0.9366"><img src="assets/q-f5.webp" alt="福利五 10节赛考主题辅导课" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利六 · 10 次哈佛学霸家长指导课（家校共育助力孩子成长）" style="--ar:0.9366"><img src="assets/q-f6.webp" alt="福利六 10次哈佛学霸家长指导课" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利七 · 编程猫站姿公仔礼盒（快乐陪伴编程之旅）" style="--ar:0.9366"><img src="assets/q-f7.webp" alt="福利七 编程猫站姿公仔礼盒" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利八 · 2 次小灶直播课（备考辅导 &amp; 试题讲解）" style="--ar:0.9366"><img src="assets/q-f8.webp" alt="福利八 2次小灶直播课" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利九 · 探月进阶课全套电子教材（课后巩固效果更好）" style="--ar:0.9366"><img src="assets/q-f9.webp" alt="福利九 探月进阶课全套电子教材" loading="lazy"></button>
-            <button class="gl-i" type="button" data-cap="福利十 · 解锁前 8 课时试学（不满意全额退款）" style="--ar:0.9366"><img src="assets/q-f10.webp" alt="福利十 解锁前8课时试学" loading="lazy"></button>
+            <button class="gl-i" type="button" data-cap="福利一 · NCT 等考真题模拟卷 2 套（编程等考核心考点掌中宝）" style="--ar:0.9366"><img src="assets/q-f1.webp" alt="福利一 2套NCT等考模拟卷" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利二 · 立减优惠券 800 元（报名直接抵扣）" style="--ar:0.9366"><img src="assets/q-f2.webp" alt="福利二 立减优惠券800元" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利三 · 38 节学科融合拓展课（巩固拓展）" style="--ar:0.9366"><img src="assets/q-f3.webp" alt="福利三 38节学科融合拓展课" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利四 · 25 次课前真人直播（趣味科普 &amp; 互动答疑）" style="--ar:0.9366"><img src="assets/q-f4.webp" alt="福利四 25次课前真人直播" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利五 · 10 节赛考主题辅导课（赛考重难点串讲）" style="--ar:0.9366"><img src="assets/q-f5.webp" alt="福利五 10节赛考主题辅导课" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利六 · 10 次哈佛学霸家长指导课（家校共育助力孩子成长）" style="--ar:0.9366"><img src="assets/q-f6.webp" alt="福利六 10次哈佛学霸家长指导课" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利七 · 编程猫站姿公仔礼盒（快乐陪伴编程之旅）" style="--ar:0.9366"><img src="assets/q-f7.webp" alt="福利七 编程猫站姿公仔礼盒" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利八 · 2 次小灶直播课（备考辅导 &amp; 试题讲解）" style="--ar:0.9366"><img src="assets/q-f8.webp" alt="福利八 2次小灶直播课" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利九 · 探月进阶课全套电子教材（课后巩固效果更好）" style="--ar:0.9366"><img src="assets/q-f9.webp" alt="福利九 探月进阶课全套电子教材" loading="lazy" width="502" height="536"></button>
+            <button class="gl-i" type="button" data-cap="福利十 · 解锁前 8 课时试学（不满意全额退款）" style="--ar:0.9366"><img src="assets/q-f10.webp" alt="福利十 解锁前8课时试学" loading="lazy" width="502" height="536"></button>
           </div>
         </div>
-        <div class="qhint"><b>10 项福利自动轮播中</b> · 点击任意一项可放大查看</div>
 
         <div class="qlive" id="qLive">
           <div class="qrow1">
-            <div class="qclock"><b>19:00</b><i>开抢</i></div>
+            <button class="qclock" type="button" aria-label="19:00 开抢，播放音效"><b>19:00</b><i>开抢</i></button>
             <div class="qtxt">
-              <h3>今晚 <em>19:00</em> 开播即开抢</h3>
-              <p>开播即开放报名 · 现场抽平板、抽免单，30 个名额先到先得<br>直播间下单才能锁定补贴与抽奖资格</p>
+              <h3>今晚19:00直播间，现场抽平板和免单</h3>
+              <p>30 个名额先到先得<br><strong class="value-detail">直播间报名才能锁定奖学金与抽奖资格</strong></p>
             </div>
           </div>
-          <button class="qgo" type="button" id="qLiveBtn">今晚 19:00 直播间抢免单、平板、入学名额！</button>
+
         </div>
 
         <div class="qnote">直播间入口与报名方式，请联系班主任老师。<br>福利与退款规则以正式合同为准。</div>
       </div>
     </section>
-
   </div>
 </div>
 
 <script>
-/* 报价版开关：链接带 ?price=1 才保留第 08 页；否则整页连同导航刻度一起移除，
+/* 报价版开关：链接带 ?price=1 才保留第 11 页；否则整页连同导航刻度一起移除，
    页码 / 进度条 / 页名都由后面的主脚本按剩下的 slide 自动算，不需要另外维护 */
 (function(){
   var v=(new URLSearchParams(location.search)).get('price');
   if(v==='1'||v==='quote'||v==='y'){ document.body.classList.add('has-live'); return; }
   var s=document.getElementById('slideQuote');
-  var g=document.querySelector('.nav-seg[data-i="7"]');
+  var g=document.querySelector('.nav-seg[data-i="11"]');
   if(s&&s.parentNode) s.parentNode.removeChild(s);
   if(g&&g.parentNode) g.parentNode.removeChild(g);
 })();
 </script>
 
-<button class="arrow l" id="arrL">‹</button>
-<button class="arrow r" id="arrR">›</button>
-<div class="swipehint" id="swipeHint"><i>‹</i><span>左滑翻页</span></div>
-
-<!-- 常驻直播入口胶囊（仅报价版显示，见 has-live） -->
-<button class="qlivebar" type="button" id="qLiveBar"><span class="dot"></span>已知晓，晚上预约直播抢报名额！</button>
 
 <script>
 /* 直播间入口：**不做任何外链跳转**（每期入口不同，统一口径就是让家长找班主任）→
-   点第 08 页的直播卡按钮 / 右下角胶囊，都只弹一句明确交代，别让家长以为按钮坏了 */
+   点第 09 页的直播卡按钮 / 右下角胶囊，都只弹一句明确交代，别让家长以为按钮坏了 */
 (function(){
   var _t=null;
   function toast(msg){
-    if(_t){ _t.classList.remove('on'); }
+    if(_t){ _t.remove(); }
     _t=document.createElement('div');
     _t.className='qlive-tip'; _t.textContent=msg;
     document.body.appendChild(_t);
-    setTimeout(function(){ _t.classList.add('on'); }, 16);
-    setTimeout(function(){ _t.classList.remove('on'); }, 3400);
-    setTimeout(function(){ if(_t&&_t.parentNode) _t.parentNode.removeChild(_t); _t=null; }, 3800);
+    var tip=_t;
+    setTimeout(function(){ tip.classList.add('on'); }, 16);
+    setTimeout(function(){ tip.classList.remove('on'); }, 3400);
+    setTimeout(function(){ tip.remove(); if(_t===tip) _t=null; }, 3800);
   }
   function openLive(){
-    toast('今晚 19:00 开播即开放报名 · 直播间入口请联系班主任老师获取');
+    toast('今晚19:00直播，入口由班主任老师提供，请查看老师发送的开播通知。');
   }
-  var a = document.getElementById('qLiveBtn'), b = document.getElementById('qLiveBar');
+  var a = document.getElementById('qLiveBtn');
   if(a) a.addEventListener('click', openLive);
-  if(b) b.addEventListener('click', openLive);
+
 })();
 </script>
 
@@ -1487,149 +1565,48 @@ body.has-live.at-live .sbody{padding-bottom:104px}
 
 <script>
 (function(){
-  var covers=[].slice.call(document.querySelectorAll('.cover'));
-  var _h=(location.hash||'').replace('#','').toLowerCase();
-  var _pick=(['a','b','c'].indexOf(_h)>=0)?_h:'a';
-  covers.forEach(function(c){ if(c.getAttribute('data-v')!==_pick) c.style.display='none'; });
-  var deck=document.getElementById('deck');
-  var track=document.getElementById('track');
+  var slides=[].slice.call(document.querySelectorAll('#track > .slide'));
   var tabs=[].slice.call(document.querySelectorAll('.nav-seg'));
-  var navCur=document.getElementById('navCur');
-  var NAMES=tabs.map(function(t){return t.getAttribute('aria-label')||''});
+  var nav=document.querySelector('.nav');
+  var now=document.getElementById('pgNow'),all=document.getElementById('pgAll');
   var prog=document.getElementById('navProg');
-  var pgNow=document.getElementById('pgNow');
-  var pgAll=document.getElementById('pgAll');
-  var slides=[].slice.call(track.querySelectorAll('.slide'));
-  var cur=0,entered=false,played=[];
-  if(pgAll) pgAll.textContent=(slides.length<10?'0':'')+slides.length;
-
-  function prepReveal(){
-    slides.forEach(function(sl){
-      var b=sl.querySelector('.sbody'); if(!b) return;
-      [].slice.call(b.children).forEach(function(el,i){
-        el.classList.add('rv-item'); el.style.transitionDelay=Math.min(i,7)*55+'ms';
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var active=-1,ticking=false;
+  all.textContent=String(slides.length).padStart(2,'0');
+  slides.forEach(function(section,i){
+    if(!section.id) section.id='chapter-'+(i+1);
+    section.classList.add('in');
+    tabs[i].setAttribute('aria-controls',section.id);
+    tabs[i].addEventListener('click',function(){
+      section.scrollIntoView({behavior:'instant',block:'start'});
+    });
+  });
+  function sync(){
+    ticking=false;
+    document.body.classList.toggle('past-cover',document.getElementById('cover').getBoundingClientRect().bottom<=nav.getBoundingClientRect().height);
+    var line=Math.max(nav.offsetHeight + 32, parseFloat(getComputedStyle(slides[0]).scrollMarginTop) + 2),index=0;
+    slides.forEach(function(section,i){if(section.getBoundingClientRect().top<=line) index=i});
+    if(index!==active){
+      active=index; now.textContent=String(index+1).padStart(2,'0');
+      tabs.forEach(function(tab,i){
+        tab.classList.toggle('on',i===index);
+        if(i===index) tab.setAttribute('aria-current','location');else tab.removeAttribute('aria-current');
       });
-    });
+      var selected=tabs[index];
+      selected.parentElement.scrollTo({left:selected.offsetLeft-selected.parentElement.offsetLeft-12,behavior:reduce.matches?'auto':'smooth'});
+    }
+    var total=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(total>0?Math.min(100,Math.max(0,window.scrollY/total*100)):100)+'%';
   }
-  function playReveal(i){
-    var b=slides[i].querySelector('.sbody'); if(!b) return;
-    var kids=[].slice.call(b.children);
-    requestAnimationFrame(function(){requestAnimationFrame(function(){
-      kids.forEach(function(el){el.classList.add('rv-in')});
-    })});
-  }
-
-  function pad(n){return n<10?'0'+n:''+n}
-
-  function setActive(i){
-    if(i<0||i>=slides.length) return;
-    cur=i;
-    tabs.forEach(function(t,j){
-      t.classList.toggle('on',j===i);
-      t.classList.toggle('done',j<i);
-    });
-    if(navCur) navCur.textContent=NAMES[i]||'';
-    pgNow.textContent=pad(i+1);
-    prog.style.width=((i+1)/slides.length*100)+'%';
-    if(played.indexOf(i)<0){played.push(i);slides[i].classList.add('in');playReveal(i)}
-    // 进度条动画触发
-    var bar=slides[i].querySelector('.prog-bar i');
-    if(bar){bar.style.width='0';setTimeout(function(){bar.style.width='8%'},120)}
-    if(window.__syncGallery) window.__syncGallery(slides[i]);
-    slides.forEach(function(sl,j){ sl.classList.toggle('cur', j===i) });   /* 只有当前页的券面动效在跑 */
-    /* 直播胶囊只在「最后一页」（报价版第 08 页）出现；铺课版无此页 → 永远不显示 */
-    document.body.classList.toggle('at-live', slides[i].id==='slideQuote');
-    var aL=document.getElementById('arrL'),aR=document.getElementById('arrR');
-    aL.classList.toggle('off',i===0);
-    aR.classList.toggle('off',i===slides.length-1);
-    /* 最后一页没有「下一页」→ 不再循环提示 */
-    var sh=document.getElementById('swipeHint');
-    if(sh) sh.style.display=(i===slides.length-1)?'none':'';
-  }
-
-  function goTo(i){
-    if(i<0||i>=slides.length) return;
-    track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});
-  }
-
-  function enter(){
-    if(entered) return; entered=true;
-    covers.forEach(function(c){c.classList.add('out')});
-    setTimeout(function(){covers.forEach(function(c){c.style.display='none'})},640);
-    deck.classList.add('on');
-    setTimeout(function(){setActive(0)},420);
-  }
-
-  // 封面交互（三套封面通用）
-  [].slice.call(document.querySelectorAll('[data-start]')).forEach(function(b){
-    b.addEventListener('click',function(e){e.stopPropagation();enter()});
-  });
-  covers.forEach(function(c){
-    c.addEventListener('click',enter);
-    var csx=0,csy=0;
-    c.addEventListener('touchstart',function(e){csx=e.touches[0].clientX;csy=e.touches[0].clientY},{passive:true});
-    c.addEventListener('touchend',function(e){
-      var dx=e.changedTouches[0].clientX-csx,dy=e.changedTouches[0].clientY-csy;
-      if(dx<-36&&Math.abs(dx)>Math.abs(dy)) enter();
-    },{passive:true});
-  });
-
-  // 顶部导航点击（按顺序索引，新增页面时不用改 data-i）
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){goTo(i)});
-  });
-
-  // 左右箭头（桌面端）
-  document.getElementById('arrL').addEventListener('click',function(){goTo(cur-1)});
-  document.getElementById('arrR').addEventListener('click',function(){goTo(cur+1)});
-  /* 箭头热区外扩：贴边半圆只有 30px，手指不好点 */
-  (function(){
-    var st=document.createElement('style');
-    st.textContent='@media(max-width:899px){.arrow::after{content:"";position:absolute;inset:-9px}}';
-    document.head.appendChild(st);
-  })();
-
-  // 滑动 → 更新高亮
-  var ticking=false;
-  track.addEventListener('scroll',function(){
-    if(ticking) return; ticking=true;
-    requestAnimationFrame(function(){
-      var i=Math.round(track.scrollLeft/track.clientWidth);
-      if(i!==cur) setActive(i);
-      ticking=false;
-    });
-  },{passive:true});
-
-  // 键盘（桌面）
-  document.addEventListener('keydown',function(e){
-    if(!entered) return;
-    // 画廊放大时，方向键交给画廊切图，不要同时翻页
-    if(window.__galleryOpen) return;
-    if(e.key==='ArrowRight') goTo(cur+1);
-    if(e.key==='ArrowLeft') goTo(cur-1);
-  });
-
-  window.addEventListener('resize',function(){
-    track.scrollLeft=cur*track.clientWidth;
-  });
-
-  // 动画兜底：万一入场动画没跑完（系统减弱动效 / 渲染异常），强制显示内容，绝不让文字消失
-  // ⚠️ 必须包含 .stat/.col/.dgrid>div/.hgrid>div —— 它们起始 opacity:0 且带 0.09~0.4s 延迟，
-  //    一旦动画不执行就会整块不可见（数据卡凭空消失），是比"文字消失"更隐蔽的事故
-  setTimeout(function(){
-    [].slice.call(document.querySelectorAll('.rv>b,.fu,.stat,.col,.dgrid>div,.hgrid>div')).forEach(function(el){
-      el.style.animation='none'; el.style.transform='none'; el.style.opacity='1';
-    });
-    [].slice.call(document.querySelectorAll('.cvA-rule')).forEach(function(el){ el.style.width='100%' });
-  },2800);
-
-  prepReveal();
-  setActive(0);
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(sync)}},{passive:true});
+  window.addEventListener('resize',sync);
+  document.querySelector('[data-start]').addEventListener('click',function(){slides[0].scrollIntoView({behavior:'instant'})});
+  sync();
 })();
 
 /* ==================== 循环滚动画廊：无缝 + 点击放大（可复用）====================
-   · 无缝：把 .gl-track 的内容克隆一份，配合 translateX(-50%) 形成无断点循环
-   · 暂停：放大时给 track 加 .paused（animation-play-state:paused）→ 原地停，不跳帧；
+   · 无缝：把 .gl-track 的内容克隆一份，容器滚动到一半时无缝复位
+   · 暂停：放大时给 track 加 .paused（原生滚动暂停）→ 原地停，不跳帧；
             关闭去掉即从原处续上，不会有「回到起点的闪跳」
    · 隔离：不拦截横向手势，左上角返回、外层翻页全部不受影响
    · 复用：任何页面加 <div class="gallery" data-gallery> 结构即可，无需改这里
@@ -1652,6 +1629,27 @@ body.has-live.at-live .sbody{padding-bottom:104px}
       c.setAttribute('aria-hidden','true'); c.tabIndex=-1;
       tr.appendChild(c);
     });
+    // Native scrolling avoids an oversized composited layer disappearing beside iOS video.
+    var duration=parseFloat(getComputedStyle(tr).getPropertyValue('--gallery-duration'))*1000||38000;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var inView=false,last=0,offset=0;
+    function stopForReading(){
+      tr.dataset.idle='1';
+      tr.classList.add('paused');
+    }
+    g.addEventListener('touchmove',stopForReading,{passive:true});
+    g.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))stopForReading();});
+    g.addEventListener('wheel',function(event){if(event.deltaX)stopForReading();},{passive:true});
+    new IntersectionObserver(function(entries){inView=entries[0].isIntersecting;}).observe(g);
+    function scrollGallery(now){
+      var elapsed=last?Math.min(now-last,64):0;last=now;
+      if(inView&&!document.hidden&&!reduce.matches&&!tr.classList.contains('paused')){
+        var distance=tr.scrollWidth/2;
+        if(distance>0){offset=(offset+distance*elapsed/duration)%distance;g.scrollLeft=offset;}
+      }
+      requestAnimationFrame(scrollGallery);
+    }
+    requestAnimationFrame(scrollGallery);
     REG.push({g:g,items:items});
   });
 
@@ -1669,7 +1667,7 @@ body.has-live.at-live .sbody{padding-bottom:104px}
       lbStage=document.getElementById('lbStage'), lbZoom=document.getElementById('lbZoom'),
       lbHint=lbCap?lbCap.querySelector('i'):null;
   if(!lb) return;
-  var list=[], idx=0, open=false;
+  var list=[], idx=0, open=false, previousFocus=null;
 
   // 放大细节：只由右上角按钮触发。点图片一律=关闭（与微信看图一致），不再二段放大
   function setZoom(on){
@@ -1687,12 +1685,11 @@ body.has-live.at-live .sbody{padding-bottom:104px}
     var b=list[idx], im=b.querySelector('img');
     setZoom(false);
     lbImg.classList.toggle('sm', !!(b.closest && b.closest('.qgal')));   // 08 页福利卡单独限宽
-    // 02 页超长竖图（.longpic）：按「铺满宽度」打开而不是按高度适配
-    // —— 321×1920 的海报按高度适配只剩 119px 宽，字完全看不清；铺满宽后上下拖着看
-    lbImg.classList.toggle('tall', !!(b.closest && b.closest('.longpic')));
     lbImg.setAttribute('src', im.getAttribute('src'));
     lbImg.setAttribute('alt', im.getAttribute('alt')||'');
     lbIdx.textContent=(idx+1)+' / '+list.length;
+    document.getElementById('lbPrev').hidden=list.length<2;
+    document.getElementById('lbNext').hidden=list.length<2;
     lbCap.querySelector('b').textContent=b.getAttribute('data-cap')||'';
     lbStage.scrollTop=0; lbStage.scrollLeft=0;
   }
@@ -1706,7 +1703,9 @@ body.has-live.at-live .sbody{padding-bottom:104px}
     list=reg.items;
     if(!open){
       open=true; window.__galleryOpen=true;
+      previousFocus=document.activeElement; document.body.style.overflow="hidden";
       lb.classList.add('on'); lb.setAttribute('aria-hidden','false');
+      lb.querySelector('.lb-x').focus();
       pauseAll(true);
     }
     show(gi);
@@ -1714,6 +1713,8 @@ body.has-live.at-live .sbody{padding-bottom:104px}
   function closeLb(){
     if(!open) return;
     open=false; window.__galleryOpen=false;
+    document.body.style.overflow="";
+    if(previousFocus) previousFocus.focus({preventScroll:true});
     lb.classList.remove('on'); lb.setAttribute('aria-hidden','true');
     pauseAll(false);
     setTimeout(function(){ if(!open) lbImg.removeAttribute('src') },300);
@@ -1756,6 +1757,12 @@ body.has-live.at-live .sbody{padding-bottom:104px}
 
   document.addEventListener('keydown',function(e){
     if(!open) return;
+    if(e.key==='Tab'){
+      var controls=[].slice.call(lb.querySelectorAll('button')).filter(function(el){return !el.hidden});
+      var first=controls[0],last=controls[controls.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
     if(e.key==='Escape') closeLb();
     else if(e.key==='ArrowRight') show(idx+1);
     else if(e.key==='ArrowLeft') show(idx-1);
@@ -1771,6 +1778,119 @@ body.has-live.at-live .sbody{padding-bottom:104px}
     var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
     if(Math.abs(dx)>46 && Math.abs(dx)>Math.abs(dy)) show(dx<0?idx+1:idx-1);
   },{passive:true});
+})();
+</script>
+<script>
+(function(){
+ var strip=document.querySelector('.project-strip');if(!strip)return;
+ var cards=[].slice.call(strip.children),count=document.querySelector('[data-project-count]'),index=0,timer;
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ function go(next){index=(next+cards.length)%cards.length;strip.scrollTo({left:cards[index].offsetLeft-strip.firstElementChild.offsetLeft,behavior:reduce.matches?'instant':'smooth'});}
+ function stop(){clearInterval(timer);}
+ function start(){stop();if(reduce.matches)return;timer=setInterval(function(){var r=strip.getBoundingClientRect();if(!document.hidden&&!window.__galleryOpen&&r.top<innerHeight&&r.bottom>0)go(index+1);},5000);}
+ document.querySelector('[data-project-prev]').addEventListener('click',function(){stop();go(index-1);});
+ document.querySelector('[data-project-next]').addEventListener('click',function(){stop();go(index+1);});
+ strip.addEventListener('scroll',function(){index=Math.round(strip.scrollLeft/(strip.clientWidth+16));count.textContent=(index+1)+' / '+cards.length;},{passive:true});
+ strip.addEventListener('touchstart',stop,{passive:true});strip.addEventListener('pointerdown',stop);strip.addEventListener('focusin',stop);reduce.addEventListener('change',start);start();
+})();
+</script>
+
+<script>
+(function(){
+  var audio,enabled=true,reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function chime(){
+    if(!enabled)return;
+    try{
+      var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+      if(!audio)audio=new Audio();
+      audio.resume().then(function(){
+        [659.25,987.77].forEach(function(hz,i){
+          var oscillator=audio.createOscillator(),gain=audio.createGain(),at=audio.currentTime+i*.08;
+          oscillator.type='sine';oscillator.frequency.value=hz;
+          gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.12,at+.012);gain.gain.exponentialRampToValueAtTime(.001,at+.2);
+          oscillator.connect(gain);gain.connect(audio.destination);oscillator.start(at);oscillator.stop(at+.21);
+          oscillator.onended=function(){oscillator.disconnect();gain.disconnect()};
+        });
+      }).catch(function(){});
+    }catch(e){}
+  }
+  var clock=document.querySelector('.qclock');
+  if(clock){
+    var clockRelease;
+    clock.addEventListener('click',function(){
+      clearTimeout(clockRelease);clock.classList.add('is-pressed');
+      clockRelease=setTimeout(function(){clock.classList.remove('is-pressed')},180);
+      chime();
+    });
+  }
+  var coupon=document.querySelector('.qhero');
+  if(coupon){
+    var couponObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        coupon.classList.toggle('coupon-visible',entry.isIntersecting);
+        if(entry.isIntersecting)coupon.classList.add('rv-in');
+      });
+    });
+    couponObserver.observe(coupon);
+  }
+  document.querySelectorAll('.growth-sound').forEach(function(toggle){toggle.addEventListener('click',function(){
+    enabled=!enabled;document.querySelectorAll('.growth-sound').forEach(function(t){t.textContent='音效：'+(enabled?'开':'关');t.setAttribute('aria-pressed',String(enabled))});
+  })});
+  document.querySelectorAll('.growth-btn').forEach(function(button){button.addEventListener('click',function(){
+    var layer=button.parentElement.querySelector('.growth-floats'),float=document.createElement('span');
+    if(layer.children.length>=6)layer.firstElementChild.remove();
+    float.className='growth-float';float.textContent=button.dataset.increment;layer.appendChild(float);
+    button.classList.remove('is-shaking');void button.offsetWidth;button.classList.add('is-shaking');
+    setTimeout(function(){float.remove();button.classList.remove('is-shaking')},1050);
+    if(!reduce.matches&&navigator.vibrate)navigator.vibrate(25);
+    chime();
+  })});
+})();
+</script>
+<!-- PV/UV 统计（自建：/t → CloudBase 云函数 hqstat，数据在自己账号里）2026-11-16 -->
+<script>
+(function(){try{
+  if(['localhost','127.0.0.1'].includes(location.hostname)||location.protocol==='file:'||navigator.doNotTrack==='1'||/[?&]notrack=1/.test(location.search))return;
+  var p=location.pathname.replace(/index\.html$/i,'').replace(/\/+$/,'');
+  var M={'':'py-root','/python':'python','/rocket':'rocket','/moon':'moon','/talent':'talent','/yucai':'yucai'};
+  var s=p===''?'moon':M[p]||'other';
+  var m=document.getElementById('slideQuote')?'1':'0';
+  var v='';
+  try{v=localStorage.getItem('hq_vid')||''}catch(e){}
+  if(!v){var ck=(' '+document.cookie).match(/ hq_vid=([A-Za-z0-9_-]+)/);if(ck)v=ck[1]}
+  if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+  try{localStorage.setItem('hq_vid',v)}catch(e){}
+  if(document.cookie.indexOf('hq_vid=')<0){document.cookie='hq_vid='+v+';path=/;max-age=31536000;SameSite=Lax'}
+  var ref='';try{ref=document.referrer?document.referrer.split('/')[2]||'':''}catch(e){}
+  var q='/t?s='+s+'&m='+m+'&v='+v+(ref?'&r='+encodeURIComponent(ref):'')+'&_='+Date.now();
+  setTimeout(function(){var i=new Image(1,1);i.referrerPolicy='no-referrer';i.src=q},0);
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.course-system-video').forEach(function(video){
+  var visible=false,userPaused=false,autoPaused=false;
+  video.muted=false;
+  function playIfVisible(){
+    if(!visible||document.hidden||userPaused||video.ended)return;
+    var attempt=video.play();
+    // Some mobile browsers require a user gesture before audible playback.
+    if(attempt)attempt.catch(function(){});
+  }
+  function pauseOffscreen(){
+    if(!video.paused){autoPaused=true;video.pause();}
+  }
+  new IntersectionObserver(function(entries){
+    visible=entries[0].isIntersecting&&entries[0].intersectionRatio>0;
+    if(visible)playIfVisible();else pauseOffscreen();
+  },{threshold:0,rootMargin:'-140px 0px 0px 0px'}).observe(video);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pauseOffscreen();else playIfVisible();});
+  document.addEventListener('WeixinJSBridgeReady',playIfVisible);
+  document.addEventListener('touchend',playIfVisible,{passive:true});
+  document.addEventListener('click',playIfVisible);
+  video.addEventListener('pause',function(){if(autoPaused){autoPaused=false;return;}if(visible&&!document.hidden&&!video.ended)userPaused=true;});
+  video.addEventListener('playing',function(){userPaused=false;if(!visible||document.hidden)pauseOffscreen();});
+  });
 })();
 </script>
 </body>
